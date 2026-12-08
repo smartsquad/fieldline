@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { FieldlineHistory } from '../src/core/history'
 import { filterChips, groupChips } from '../src/core/filter'
+import { TaggingInputHistory } from '../src/core/history'
 import { chipSegment, insertSegment, insertText, moveChip, removeChip } from '../src/core/segments'
 import { parseTemplate, segmentsToTemplate, segmentsToText } from '../src/core/template'
 import { matchTrigger, rawIndexForStripped } from '../src/core/trigger'
@@ -82,7 +82,7 @@ describe('segments', () => {
 
 describe('history', () => {
   it('undoes and redoes', () => {
-    const history = new FieldlineHistory()
+    const history = new TaggingInputHistory()
     const first: TSegment[] = [{ type: 'text', value: 'a' }]
     const second: TSegment[] = [{ type: 'text', value: 'ab' }]
     history.push(first)

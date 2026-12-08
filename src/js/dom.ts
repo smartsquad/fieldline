@@ -8,7 +8,7 @@ type TCaretPointDocument = Document & {
 }
 
 export function isChipElement(node: Node | null): boolean {
-  return node instanceof HTMLElement && (node.localName === 'field-chip' || node.classList.contains('fl-chip'))
+  return node instanceof HTMLElement && (node.localName === 'tagging-chip' || node.classList.contains('tagging-chip'))
 }
 
 export function readChipData(raw: string | undefined): Readonly<Record<string, string>> | undefined {
@@ -38,7 +38,7 @@ export function segmentFromChip(node: HTMLElement): IChipSegment {
     type: 'chip',
     instanceId: node.dataset.instanceId || node.dataset.chipId || 'chip',
     id: node.dataset.chipId ?? '',
-    label: node.dataset.chipLabel || node.querySelector('.fl-chip-label')?.textContent || node.getAttribute('label') || '',
+    label: node.dataset.chipLabel || node.querySelector('.tagging-chip-label')?.textContent || node.getAttribute('label') || '',
     removable: node.dataset.removable !== 'false',
     draggable: node.dataset.draggable !== 'false',
   }
@@ -66,7 +66,7 @@ export function serializeEditor(editor: HTMLElement): TSegment[] {
     if (!(node instanceof HTMLElement)) {
       return
     }
-    if (node.dataset.flChrome === 'true') {
+    if (node.dataset.taggingChrome === 'true') {
       return
     }
     if (isChipElement(node)) {
@@ -115,9 +115,28 @@ export function renderSegments(
   editor.replaceChildren(fragment)
 }
 
+export function insertFragment(
+  editor: HTMLElement,
+  range: Range,
+  segments: readonly TSegment[],
+  createChip: (segment: IChipSegment) => HTMLElement,
+): void {
+  const holder = document.createElement('div')
+  renderSegments(holder, segments, createChip)
+  const anchor = document.createTextNode('')
+  range.collapse(true)
+  range.insertNode(anchor)
+  while (holder.firstChild) {
+    anchor.before(holder.firstChild)
+  }
+  anchor.remove()
+  editor.focus()
+  placeCaretAtEnd(editor)
+}
+
 export function rangeOutsideChip(range: Range): Range {
   const element = range.startContainer instanceof Element ? range.startContainer : range.startContainer.parentElement
-  const chip = element?.closest('field-chip, .fl-chip')
+  const chip = element?.closest('tagging-chip, .tagging-chip')
   if (!(chip instanceof HTMLElement)) {
     return range
   }
@@ -267,7 +286,7 @@ export function chipBesideCaret(range: Range, direction: 'prev' | 'next'): HTMLE
 }
 
 export function findChip(editor: HTMLElement, instanceId: string): HTMLElement | null {
-  for (const node of editor.querySelectorAll('field-chip, .fl-chip')) {
+  for (const node of editor.querySelectorAll('tagging-chip, .tagging-chip')) {
     if (node instanceof HTMLElement && node.dataset.instanceId === instanceId) {
       return node
     }

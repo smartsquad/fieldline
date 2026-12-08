@@ -24,4 +24,4 @@ dist/
 
 **/.vitepress/cache
 **/.vitepress/dist
-docs/public/fieldline.global.js
+docs/public/tagging-input.global.js

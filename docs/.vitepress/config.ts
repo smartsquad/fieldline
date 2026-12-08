@@ -5,7 +5,7 @@ import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
 import { version } from '../../package.json'
 
 const ESiteOrigin = 'https://smartsquad.github.io'
-const EBase = '/fieldline/'
+const EBase = '/tagging-input/'
 const ESiteDescription =
   'Open-source editor for inputs and textareas that hold chips: drag one in, or type @ and pick from the menu.'
 const EOgImage = `${ESiteOrigin}${EBase}og.png`
@@ -85,8 +85,8 @@ export default defineConfig({
       {
         text: `v${version}`,
         items: [
-          { text: 'Changelog', link: 'https://github.com/smartsquad/fieldline/blob/main/CHANGELOG.md' },
-          { text: 'npm', link: 'https://www.npmjs.com/package/fieldline' },
+          { text: 'Changelog', link: 'https://github.com/smartsquad/tagging-input/blob/main/CHANGELOG.md' },
+          { text: 'npm', link: 'https://www.npmjs.com/package/tagging-input' },
         ],
       },
     ],
@@ -130,9 +130,9 @@ export default defineConfig({
         ],
       },
     ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/smartsquad/fieldline' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/smartsquad/tagging-input' }],
     editLink: {
-      pattern: 'https://github.com/smartsquad/fieldline/edit/main/docs/:path',
+      pattern: 'https://github.com/smartsquad/tagging-input/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
     search: { provider: 'local' },

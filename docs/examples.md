@@ -17,21 +17,21 @@ const chips = [
 const template = 'Send the invoice to {{user}} before {{date}}.\nMark {{amount}} as {{status}} once it clears.'
 ```
 
-That string is what `loadTemplate` accepts. The home page passes it as `template` to `mountFieldline`.
+That string is what `loadTemplate` accepts. The home page passes it as `template` to `mountTaggingInput`.
 
 ## One field, then a command
 
 ```ts
-import { mountFieldline } from 'fieldline'
+import { mountTaggingInput } from 'tagging-input'
 
-const handle = mountFieldline(host, { chips, mode: 'textarea', template })
+const handle = mountTaggingInput(host, { chips, mode: 'textarea', template })
 handle.command('insertText', ' Thanks.')
 ```
 
 ## Block one chip
 
 ```ts
-handle.element.addEventListener('fieldline-before-chip-remove', (event) => {
+handle.element.addEventListener('tagging-input-before-chip-remove', (event) => {
   if (event.detail.chip.id === 'owner') {
     event.preventDefault()
   }

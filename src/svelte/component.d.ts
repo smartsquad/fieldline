@@ -1,6 +1,6 @@
-import type { IChipSpec, IFieldlineHandle, IFieldlineOptions, TFieldMode, TSegment } from '../js/index.js'
+import type { IChipSpec, ITaggingInputHandle, ITaggingInputOptions, TFieldMode, TSegment } from '../js/index.js'
 
-export interface IFieldlineSvelteProps {
+export interface ITaggingInputSvelteProps {
   value?: readonly TSegment[]
   chips?: readonly IChipSpec[]
   mode?: TFieldMode
@@ -11,14 +11,14 @@ export interface IFieldlineSvelteProps {
   maxChips?: number | null
   allowDuplicates?: boolean
   pasteTokens?: boolean
-  renderChip?: IFieldlineOptions['renderChip']
-  renderMenuItem?: IFieldlineOptions['renderMenuItem']
-  renderMenuEmpty?: IFieldlineOptions['renderMenuEmpty']
-  renderGhost?: IFieldlineOptions['renderGhost']
-  serializeChip?: IFieldlineOptions['serializeChip']
-  onReady?: (handle: IFieldlineHandle) => void
+  renderChip?: ITaggingInputOptions['renderChip']
+  renderMenuItem?: ITaggingInputOptions['renderMenuItem']
+  renderMenuEmpty?: ITaggingInputOptions['renderMenuEmpty']
+  renderGhost?: ITaggingInputOptions['renderGhost']
+  serializeChip?: ITaggingInputOptions['serializeChip']
+  onReady?: (handle: ITaggingInputHandle) => void
 }
 
-declare const Fieldline: (props: IFieldlineSvelteProps) => unknown
+declare const TaggingInput: (props: ITaggingInputSvelteProps) => unknown
 
-export default Fieldline
+export default TaggingInput

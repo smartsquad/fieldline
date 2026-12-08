@@ -1,5 +1,5 @@
 /**
- * Plain data for a Fieldline draft.
+ * Plain data for a Tagging Input draft.
  * The contenteditable tree is the source of truth while someone is typing.
  * These values are the snapshot a binding may hold. They contain no DOM nodes.
  */

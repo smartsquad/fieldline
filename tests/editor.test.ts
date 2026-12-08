@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { EFieldlineCommand, EFieldlineEvent, ERejectReason } from '../src/core/constants'
+import { ETaggingInputCommand, ETaggingInputEvent, ERejectReason } from '../src/core/constants'
 import type { IChipSpec } from '../src/core/types'
-import { defineFieldlineElements } from '../src/js/elements'
-import type { FieldLineElement } from '../src/js/field-line'
-import { mountFieldline } from '../src/js/mount'
+import { defineTaggingInputElements } from '../src/js/elements'
+import type { TaggingInputElement } from '../src/js/tagging-input'
+import { mountTaggingInput } from '../src/js/mount'
 import { createDefaultChipView } from '../src/js/view'
 
 const EChips: readonly IChipSpec[] = [
@@ -21,16 +21,16 @@ function spec(id: string): IChipSpec {
   return found
 }
 
-function field(): FieldLineElement {
-  const element = document.createElement('field-line') as FieldLineElement
+function field(): TaggingInputElement {
+  const element = document.createElement('tagging-input') as TaggingInputElement
   document.body.append(element)
   element.chips = EChips
   return element
 }
 
-describe('field-line', () => {
+describe('tagging-input', () => {
   beforeEach(() => {
-    defineFieldlineElements()
+    defineTaggingInputElements()
     document.body.replaceChildren()
   })
 
@@ -39,29 +39,29 @@ describe('field-line', () => {
     element.loadTemplate('Send the invoice to {{user}} before {{date}}.', { history: false, emit: false })
     expect(element.getValue().template).toBe('Send the invoice to {{user}} before {{date}}.')
     expect(element.getValue().text).toBe('Send the invoice to User before Date.')
-    expect(element.editor.querySelectorAll('field-chip')).toHaveLength(2)
+    expect(element.editor.querySelectorAll('tagging-chip')).toHaveLength(2)
   })
 
   it('inserts, removes, undoes, and redoes a chip', () => {
     const element = field()
     element.insertTextValue('Hello')
-    const inserted = element.command(EFieldlineCommand.insertChip, spec('user'))
+    const inserted = element.command(ETaggingInputCommand.insertChip, spec('user'))
     if (!inserted || typeof inserted !== 'object' || !('instanceId' in inserted) || typeof inserted.instanceId !== 'string') {
       throw new Error('insert failed')
     }
     expect(element.getValue().template).toBe('Hello{{user}}')
-    element.command(EFieldlineCommand.removeChip, inserted.instanceId)
+    element.command(ETaggingInputCommand.removeChip, inserted.instanceId)
     expect(element.getValue().template).toBe('Hello')
-    expect(element.command(EFieldlineCommand.undo)).toBe(true)
+    expect(element.command(ETaggingInputCommand.undo)).toBe(true)
     expect(element.getValue().template).toBe('Hello{{user}}')
-    expect(element.command(EFieldlineCommand.redo)).toBe(true)
+    expect(element.command(ETaggingInputCommand.redo)).toBe(true)
     expect(element.getValue().template).toBe('Hello')
   })
 
   it('opens the menu from @ and replaces the query with the chip', () => {
     const element = field()
     const queries: string[] = []
-    element.addEventListener(EFieldlineEvent.menuQuery, (event) => {
+    element.addEventListener(ETaggingInputEvent.menuQuery, (event) => {
       queries.push((event as CustomEvent<{ query: string }>).detail.query)
     })
     element.setValue([{ type: 'text', value: 'Hello @use' }], { history: false, emit: false })
@@ -76,10 +76,10 @@ describe('field-line', () => {
     const selection = window.getSelection()
     selection?.removeAllRanges()
     selection?.addRange(range)
-    element.command(EFieldlineCommand.openMenu)
+    element.command(ETaggingInputCommand.openMenu)
     expect(element.menu.opened).toBe(true)
     expect(element.menu.list.map((chip) => chip.id)).toEqual(['user'])
-    element.command(EFieldlineCommand.selectSuggestion, 'user')
+    element.command(ETaggingInputCommand.selectSuggestion, 'user')
     expect(element.menu.opened).toBe(false)
     expect(element.getValue().template).toBe('Hello {{user}}')
     expect(queries).toContain('use')
@@ -87,8 +87,8 @@ describe('field-line', () => {
 
   it('accepts an external command event', () => {
     const element = field()
-    const event = new CustomEvent(EFieldlineEvent.command, {
-      detail: { command: EFieldlineCommand.insertChip, args: [spec('amount')] },
+    const event = new CustomEvent(ETaggingInputEvent.command, {
+      detail: { command: ETaggingInputCommand.insertChip, args: [spec('amount')] },
     })
     element.dispatchEvent(event)
     const detail = event.detail
@@ -106,13 +106,13 @@ describe('field-line', () => {
   it('cancels an insert and enforces maxChips and duplicates', () => {
     const element = field()
     element.configure({ maxChips: 1, allowDuplicates: false })
-    element.addEventListener(EFieldlineEvent.beforeChipInsert, (event) => {
+    element.addEventListener(ETaggingInputEvent.beforeChipInsert, (event) => {
       if ((event as CustomEvent<{ chip: { id: string } }>).detail.chip.id === 'date') {
         event.preventDefault()
       }
     })
     const reasons: string[] = []
-    element.addEventListener(EFieldlineEvent.reject, (event) => {
+    element.addEventListener(ETaggingInputEvent.reject, (event) => {
       reasons.push((event as CustomEvent<{ reason: string }>).detail.reason)
     })
     expect(element.insertChip(spec('date'))).toBeNull()
@@ -164,19 +164,19 @@ describe('field-line', () => {
   it('mounts into a host and destroys the element', () => {
     const host = document.createElement('div')
     document.body.append(host)
-    const handle = mountFieldline(host, { chips: EChips, template: 'Hi {{user}}' })
-    expect(host.querySelector('field-line')).not.toBeNull()
+    const handle = mountTaggingInput(host, { chips: EChips, template: 'Hi {{user}}' })
+    expect(host.querySelector('tagging-input')).not.toBeNull()
     expect(handle.getValue().text).toBe('Hi User')
-    handle.command(EFieldlineCommand.clear)
+    handle.command(ETaggingInputCommand.clear)
     expect(handle.getValue().template).toBe('')
     handle.destroy()
-    expect(host.querySelector('field-line')).toBeNull()
+    expect(host.querySelector('tagging-input')).toBeNull()
   })
 
   it('removes the chip beside the caret on backspace', () => {
     const element = field()
     element.loadTemplate('Hi {{user}}', { history: false, emit: false })
-    const chip = element.editor.querySelector('field-chip')
+    const chip = element.editor.querySelector('tagging-chip')
     expect(chip).not.toBeNull()
     const spacer = chip?.nextSibling
     expect(spacer?.nodeType).toBe(Node.TEXT_NODE)

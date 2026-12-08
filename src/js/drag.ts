@@ -27,7 +27,7 @@ let session: IDragSession | null = null
 let listening = false
 
 function asTarget(node: Element | null): IDropTarget | null {
-  const host = node?.closest('field-line')
+  const host = node?.closest('tagging-input')
   if (!host || !('dropChip' in host)) {
     return null
   }
@@ -93,7 +93,7 @@ function finish(commit: boolean, x: number, y: number): void {
   }
   if (!commit) {
     drag.origin.dispatchEvent(
-      new CustomEvent('fieldline-drag-cancel', {
+      new CustomEvent('tagging-input-drag-cancel', {
         bubbles: true,
         composed: true,
         detail: { chip: drag.payload },
@@ -104,7 +104,7 @@ function finish(commit: boolean, x: number, y: number): void {
   const target = targetAt(x, y)
   const dropped = target?.dropChip(drag.payload, x, y, drag.source) ?? false
   drag.origin.dispatchEvent(
-    new CustomEvent(dropped ? 'fieldline-drag-end' : 'fieldline-drag-cancel', {
+    new CustomEvent(dropped ? 'tagging-input-drag-end' : 'tagging-input-drag-cancel', {
       bubbles: true,
       composed: true,
       detail: { chip: drag.payload, x, y },
@@ -125,12 +125,12 @@ function onPointerMove(event: PointerEvent): void {
   if (!drag.active) {
     drag.active = true
     const ghost = drag.ghostRenderer(drag.spec)
-    ghost.classList.add('fl-ghost')
+    ghost.classList.add('tagging-ghost')
     document.body.append(ghost)
     drag.ghost = ghost
     drag.origin.classList.add('is-origin')
     drag.origin.dispatchEvent(
-      new CustomEvent('fieldline-drag-start', {
+      new CustomEvent('tagging-input-drag-start', {
         bubbles: true,
         composed: true,
         detail: { chip: drag.payload },
@@ -142,7 +142,7 @@ function onPointerMove(event: PointerEvent): void {
   }
   drag.ghost.style.left = `${event.clientX}px`
   drag.ghost.style.top = `${event.clientY}px`
-  const editor = document.elementFromPoint(event.clientX, event.clientY)?.closest('field-line')?.querySelector('.fl-editor')
+  const editor = document.elementFromPoint(event.clientX, event.clientY)?.closest('tagging-input')?.querySelector('.tagging-editor')
   const range = editor instanceof HTMLElement ? rangeFromPoint(event.clientX, event.clientY, editor) : null
   drag.ghost.classList.toggle('is-armed', Boolean(range))
   if (range) {
@@ -160,7 +160,7 @@ function onPointerUp(event: PointerEvent): void {
   if (!drag.active && drag.payload.source === 'palette') {
     session = null
     drag.ghost?.remove()
-    const field = getActiveField() ?? document.querySelector('field-line')
+    const field = getActiveField() ?? document.querySelector('tagging-input')
     if (field && 'insertChip' in field) {
       const insert = field as unknown as { insertChip: (spec: IChipSpec) => unknown }
       insert.insertChip({
@@ -182,7 +182,7 @@ export function bindChipDrag(chip: HTMLElement, ghostRenderer: () => TGhostRende
     if (event.button !== 0) {
       return
     }
-    if ((event.target as Element | null)?.closest('.fl-chip-remove')) {
+    if ((event.target as Element | null)?.closest('.tagging-chip-remove')) {
       return
     }
     if (chip.dataset.draggable === 'false') {

@@ -1,18 +1,18 @@
-import { FieldChipElement } from './field-chip'
-import { FieldLineElement } from './field-line'
-import { FieldMenuElement } from './field-menu'
+import { TaggingChipElement } from './tagging-chip'
+import { TaggingInputElement } from './tagging-input'
+import { TaggingMenuElement } from './tagging-menu'
 
-export function defineFieldlineElements(): void {
+export function defineTaggingInputElements(): void {
   if (typeof customElements === 'undefined') {
     return
   }
-  if (!customElements.get('field-menu')) {
-    customElements.define('field-menu', FieldMenuElement)
+  if (!customElements.get('tagging-menu')) {
+    customElements.define('tagging-menu', TaggingMenuElement)
   }
-  if (!customElements.get('field-chip')) {
-    customElements.define('field-chip', FieldChipElement)
+  if (!customElements.get('tagging-chip')) {
+    customElements.define('tagging-chip', TaggingChipElement)
   }
-  if (!customElements.get('field-line')) {
-    customElements.define('field-line', FieldLineElement)
+  if (!customElements.get('tagging-input')) {
+    customElements.define('tagging-input', TaggingInputElement)
   }
 }

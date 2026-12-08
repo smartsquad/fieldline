@@ -12,7 +12,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: fieldline version
+      label: tagging-input version
     validations:
       required: true
   - type: dropdown

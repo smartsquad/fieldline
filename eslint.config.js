@@ -74,7 +74,7 @@ export default tseslint.config(
           format: ['PascalCase'],
           prefix: ['E'],
           filter: {
-            regex: '^Fieldline$',
+            regex: '^TaggingInput$',
             match: false,
           },
         },

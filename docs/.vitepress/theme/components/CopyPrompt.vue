@@ -5,7 +5,7 @@ const copied = ref(false)
 
 const EPrompt = `Add Tagging Input to this project.
 
-Tagging Input is an open-source editor for an input or a textarea that holds chips. The package name is fieldline. The editor is the custom element field-line. React, Vue, and Svelte bindings only mount it. Chips are field-chip. The suggestion menu is field-menu.
+Tagging Input is an open-source editor for an input or a textarea that holds chips. The package name is tagging-input. The editor is the custom element tagging-input. React, Vue, and Svelte bindings only mount it. Chips are tagging-chip. The suggestion menu is tagging-menu.
 
 Ask once, in one message, before you edit:
 - Host: vanilla JS, the custom element, React, Vue, or Svelte
@@ -16,11 +16,11 @@ Ask once, in one message, before you edit:
 
 Do not invent chips, labels, or sample sentences they did not give you.
 
-Read https://smartsquad.github.io/fieldline/llms-full.txt before choosing an API. In this repository, also read skills/fieldline/SKILL.md and CONVENTIONS.md.
+Read https://smartsquad.github.io/tagging-input/llms-full.txt before choosing an API. In this repository, also read skills/tagging-input/SKILL.md and CONVENTIONS.md.
 
-Install fieldline. react, vue, and svelte are optional peers. Import the binding that matches the host. Pass the chips they named. Leave paste of {{id}} tokens on unless they opt out.
+Install tagging-input. react, vue, and svelte are optional peers. Import the binding that matches the host. Pass the chips they named. Leave paste of {{id}} tokens on unless they opt out.
 
-Call command() for inserts, removals, and the menu. Listen for fieldline-input, fieldline-change, and the before-* events when a step must be cancellable. Do not put a second contenteditable around the editor.`
+Call command() for inserts, removals, and the menu. Listen for tagging-input-input, tagging-input-change, and the before-* events when a step must be cancellable. Do not put a second contenteditable around the editor.`
 
 async function copy(): Promise<void> {
   await navigator.clipboard.writeText(EPrompt)
@@ -32,8 +32,8 @@ async function copy(): Promise<void> {
 </script>
 
 <template>
-  <div class="fl-prompt">
-    <div class="fl-prompt-bar">
+  <div class="tagging-prompt">
+    <div class="tagging-prompt-bar">
       <p>Agent prompt</p>
       <button type="button" @click="copy">{{ copied ? 'Copied' : 'Copy' }}</button>
     </div>

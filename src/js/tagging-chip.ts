@@ -4,7 +4,7 @@ import { getActiveField } from './active'
 import { bindChipDrag } from './drag'
 import { createDefaultChipView, createDefaultGhost, writeChipDataset, type TGhostRenderer } from './view'
 
-export class FieldChipElement extends HTMLElement {
+export class TaggingChipElement extends HTMLElement {
   connectedCallback(): void {
     this.contentEditable = 'false'
     this.setAttribute('role', this.hasAttribute('source') ? 'button' : 'group')
@@ -15,12 +15,12 @@ export class FieldChipElement extends HTMLElement {
     if (!this.getAttribute('aria-label') && label) {
       this.setAttribute('aria-label', this.hasAttribute('source') ? label : `${label} chip`)
     }
-    if (this.dataset.flBound === 'true') {
+    if (this.dataset.taggingBound === 'true') {
       return
     }
-    this.dataset.flBound = 'true'
+    this.dataset.taggingBound = 'true'
     bindChipDrag(this, () => this.ghostRenderer())
-    if (this.dataset.flReady === 'true' || this.querySelector('.fl-chip-view')) {
+    if (this.dataset.taggingReady === 'true' || this.querySelector('.tagging-chip-view')) {
       return
     }
     const segment = this.toSegment()
@@ -31,7 +31,7 @@ export class FieldChipElement extends HTMLElement {
   }
 
   private ghostRenderer(): TGhostRenderer {
-    const field = this.closest('field-line') ?? getActiveField()
+    const field = this.closest('tagging-input') ?? getActiveField()
     if (field && 'ghostRenderer' in field) {
       return (field as unknown as { ghostRenderer: TGhostRenderer }).ghostRenderer
     }
@@ -79,20 +79,20 @@ export class FieldChipElement extends HTMLElement {
   }
 
   requestRemove(): void {
-    const field = this.closest('field-line')
+    const field = this.closest('tagging-input')
     if (field && 'removeChip' in field && this.dataset.instanceId && !this.hasAttribute('source')) {
       ;(field as unknown as { removeChip: (instanceId: string) => boolean }).removeChip(this.dataset.instanceId)
       return
     }
-    this.dispatchEvent(new CustomEvent('fieldline-chip-remove', { bubbles: true, composed: true, detail: { chip: this.toSpec() } }))
+    this.dispatchEvent(new CustomEvent('tagging-input-chip-remove', { bubbles: true, composed: true, detail: { chip: this.toSpec() } }))
     if (this.hasAttribute('source')) {
       return
     }
     this.remove()
   }
 
-  static fromSpec(spec: IChipSpec, source = false): FieldChipElement {
-    const chip = document.createElement('field-chip') as FieldChipElement
+  static fromSpec(spec: IChipSpec, source = false): TaggingChipElement {
+    const chip = document.createElement('tagging-chip') as TaggingChipElement
     writeChipDataset(chip, spec)
     chip.setAttribute('chip-id', spec.id)
     chip.setAttribute('label', spec.label)

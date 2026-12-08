@@ -7,19 +7,19 @@ Tagging Input is an input or a textarea that holds chips. A chip is one token: t
 ::: code-group
 
 ```bash [npm]
-npm i fieldline
+npm i tagging-input
 ```
 
 ```bash [pnpm]
-pnpm add fieldline
+pnpm add tagging-input
 ```
 
 ```bash [yarn]
-yarn add fieldline
+yarn add tagging-input
 ```
 
 ```bash [bun]
-bun add fieldline
+bun add tagging-input
 ```
 
 :::
@@ -28,17 +28,17 @@ Install `react`, `vue`, or `svelte` only if you import that binding. The JavaScr
 
 ## Mount one field
 
-`mountFieldline` appends a `field-line` to the host and returns a handle.
+`mountTaggingInput` appends a `tagging-input` to the host and returns a handle.
 
 ```ts
-import { mountFieldline } from 'fieldline'
+import { mountTaggingInput } from 'tagging-input'
 
 const draft = document.querySelector('#draft')
 if (!draft) {
   throw new Error('missing #draft')
 }
 
-const handle = mountFieldline(draft, {
+const handle = mountTaggingInput(draft, {
   mode: 'textarea',
   trigger: '@',
   placeholder: 'Write, or type @',
@@ -49,7 +49,7 @@ const handle = mountFieldline(draft, {
   template: 'Send this to {{user}}.',
 })
 
-handle.element.addEventListener('fieldline-input', (event) => {
+handle.element.addEventListener('tagging-input-input', (event) => {
   const template = event.detail.value.template
   console.log(template)
 })

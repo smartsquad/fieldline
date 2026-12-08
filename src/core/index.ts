@@ -5,18 +5,24 @@ export {
   EDragMime,
   EDragThresholdPx,
   EFieldElementName,
-  EFieldlineCommand,
-  EFieldlineEvent,
+  ETaggingInputCommand,
+  ETaggingInputEvent,
   EHistoryLimit,
   EMenuElementName,
   EMoveMarker,
   ERejectReason,
   EZeroWidthSpace,
+  type TTaggingInputCommandName,
+  type TTaggingInputEventName,
 } from './constants'
-export type { TFieldlineCommandName, TFieldlineEventName } from './constants'
-export { groupChips, chipHaystack, chipMatches, filterChips } from './filter'
-export type { IChipGroup } from './filter'
-export { FieldlineHistory } from './history'
+export {
+  chipHaystack,
+  chipMatches,
+  filterChips,
+  groupChips,
+  type IChipGroup,
+} from './filter'
+export { TaggingInputHistory } from './history'
 export {
   caretEnd,
   chipSegment,

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { mountFieldline, valueKey } from 'fieldline'
+  import { mountTaggingInput, valueKey } from 'tagging-input'
   import type {
     IChipSpec,
-    IFieldlineHandle,
-    IFieldlineOptions,
+    ITaggingInputHandle,
+    ITaggingInputOptions,
     IFieldValue,
     TFieldMode,
     TSegment,
-  } from 'fieldline'
+  } from 'tagging-input'
 
   let {
     value = $bindable<readonly TSegment[] | undefined>(undefined),
@@ -38,19 +38,19 @@
     maxChips?: number | null
     allowDuplicates?: boolean
     pasteTokens?: boolean
-    renderChip?: IFieldlineOptions['renderChip']
-    renderMenuItem?: IFieldlineOptions['renderMenuItem']
-    renderMenuEmpty?: IFieldlineOptions['renderMenuEmpty']
-    renderGhost?: IFieldlineOptions['renderGhost']
-    serializeChip?: IFieldlineOptions['serializeChip']
-    onReady?: (handle: IFieldlineHandle) => void
+    renderChip?: ITaggingInputOptions['renderChip']
+    renderMenuItem?: ITaggingInputOptions['renderMenuItem']
+    renderMenuEmpty?: ITaggingInputOptions['renderMenuEmpty']
+    renderGhost?: ITaggingInputOptions['renderGhost']
+    serializeChip?: ITaggingInputOptions['serializeChip']
+    onReady?: (handle: ITaggingInputHandle) => void
   } = $props()
 
   let host: HTMLDivElement | undefined = $state()
   let ready = $state(false)
-  let handle: IFieldlineHandle | undefined
+  let handle: ITaggingInputHandle | undefined
 
-  function options(): IFieldlineOptions {
+  function options(): ITaggingInputOptions {
     const current = handle?.getValue().segments
     const next = value
     const changed = next !== undefined && (!current || valueKey(next) !== valueKey(current))
@@ -77,7 +77,7 @@
     if (!host) {
       return
     }
-    const mounted = mountFieldline(host, {
+    const mounted = mountTaggingInput(host, {
       chips,
       mode,
       trigger,
@@ -101,9 +101,9 @@
       const detail = (event as CustomEvent<{ value: IFieldValue }>).detail
       value = detail.value.segments
     }
-    mounted.element.addEventListener('fieldline-input', onInput)
+    mounted.element.addEventListener('tagging-input-input', onInput)
     return () => {
-      mounted.element.removeEventListener('fieldline-input', onInput)
+      mounted.element.removeEventListener('tagging-input-input', onInput)
       mounted.destroy()
       handle = undefined
       ready = false

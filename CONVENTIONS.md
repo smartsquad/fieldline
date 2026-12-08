@@ -1,4 +1,4 @@
-# CONVENTIONS: Fieldline
+# CONVENTIONS: Tagging Input
 
 Mandatory rules for humans and agents working on this repository. When any other document disagrees, this file wins.
 
@@ -7,7 +7,7 @@ Related: [AGENTS.md](./AGENTS.md), [CONTRIBUTING.md](./CONTRIBUTING.md), [CHANGE
 ## 1. Language
 
 - Everything in this repository is English: Markdown, comments, commit messages, PR titles.
-- Site title: **Tagging Input**. Package name: `fieldline`. Component name: `Fieldline`. Elements: `field-line`, `field-chip`, `field-menu`.
+- Site title: **Tagging Input**. Package name: `tagging-input`. Component name: `TaggingInput`. Elements: `tagging-input`, `tagging-chip`, `tagging-menu`.
 - Copyright holder: Smart Squad S.r.l. MIT.
 - Site description, Open Graph, Twitter, and image alt text use one sentence: "Open-source editor for inputs and textareas that hold chips: drag one in, or type @ and pick from the menu."
 
@@ -18,12 +18,12 @@ The vanilla editor is the component. React, Vue, and Svelte are bindings. They m
 | Layer | Path | Owns |
 | --- | --- | --- |
 | Model | `src/core` | Segments, template, trigger match, filter, history |
-| Editor | `src/js` | DOM, custom elements, drag, menu, `mountFieldline` |
+| Editor | `src/js` | DOM, custom elements, drag, menu, `mountTaggingInput` |
 | Utilities | `src/utilities` | Default views and the core helpers hosts use to customize |
-| React | `src/react` | Host element + `mountFieldline` |
-| Vue | `src/vue` | Host element + `mountFieldline` |
-| Svelte | `src/svelte` | `Fieldline.svelte`, compiled by the consumer |
-| Docs | `docs` | VitePress site (GitHub Pages, `base: /fieldline/`) |
+| React | `src/react` | Host element + `mountTaggingInput` |
+| Vue | `src/vue` | Host element + `mountTaggingInput` |
+| Svelte | `src/svelte` | `TaggingInput.svelte`, compiled by the consumer |
+| Docs | `docs` | VitePress site (GitHub Pages, `base: /tagging-input/`) |
 
 Do not wrap one framework binding inside another.
 
@@ -37,7 +37,7 @@ Do not wrap one framework binding inside another.
 
 ## 4. File naming
 
-- Source: `kebab-case.ts`. React component file: `fieldline.tsx`. Svelte file: `Fieldline.svelte`.
+- Source: `kebab-case.ts`. React component file: `tagging-input.tsx`. Svelte file: `TaggingInput.svelte`.
 - Root policy docs: `UPPERCASE.md`.
 - Types: `T` prefix. Interfaces: `I` prefix. Exported constants: `E` prefix.
 
@@ -71,4 +71,4 @@ bun run docs:build
 - The default trigger is `@`. A trigger inside a word (`email@host`) does not open the menu.
 - The default template token is `{{id}}`.
 - `disabled` and `readonly` block edits. `setValue` and `loadTemplate` still write.
-- Cancelable events are the `fieldline-before-*` names. A prevented event rejects with `cancelled`.
+- Cancelable events are the `tagging-input-before-*` names. A prevented event rejects with `cancelled`.

@@ -4,18 +4,18 @@ Package entries:
 
 | Entry | Exports |
 | --- | --- |
-| `fieldline` | `mountFieldline`, `defineFieldlineElements`, the three element classes, constants, core helpers, default views |
-| `fieldline/core` | Types, `parseTemplate`, `filterChips`, `matchTrigger`, history, segment edits. No DOM. |
-| `fieldline/utilities` | Filter, template helpers, `createDefaultChipView`, `defineChipRenderer`, `writeChipDataset` |
-| `fieldline/react` | `Fieldline` |
-| `fieldline/vue` | `Fieldline` |
-| `fieldline/svelte` | The Svelte component, plus `mountFieldline` from the JS condition |
+| `tagging-input` | `mountTaggingInput`, `defineTaggingInputElements`, the three element classes, constants, core helpers, default views |
+| `tagging-input/core` | Types, `parseTemplate`, `filterChips`, `matchTrigger`, history, segment edits. No DOM. |
+| `tagging-input/utilities` | Filter, template helpers, `createDefaultChipView`, `defineChipRenderer`, `writeChipDataset` |
+| `tagging-input/react` | `TaggingInput` |
+| `tagging-input/vue` | `TaggingInput` |
+| `tagging-input/svelte` | The Svelte component, plus `mountTaggingInput` from the JS condition |
 
-## mountFieldline(target, options)
+## mountTaggingInput(target, options)
 
 Returns `{ element, destroy, getValue, setValue, update, command }`.
 
-`IFieldlineOptions`:
+`ITaggingInputOptions`:
 
 | Option | Default |
 | --- | --- |
@@ -81,13 +81,13 @@ interface IFieldValue {
 | --- | --- |
 | `EDefaultTrigger` | `@` |
 | `EDragThresholdPx` | `6` |
-| `EDragMime` | `application/x-fieldline+json` |
-| `EFieldElementName` | `field-line` |
-| `EChipElementName` | `field-chip` |
-| `EMenuElementName` | `field-menu` |
+| `EDragMime` | `application/x-tagging-input+json` |
+| `EFieldElementName` | `tagging-input` |
+| `EChipElementName` | `tagging-chip` |
+| `EMenuElementName` | `tagging-menu` |
 | `EHistoryLimit` | `100` |
-| `EFieldlineEvent` | event name map |
-| `EFieldlineCommand` | command name map |
+| `ETaggingInputEvent` | event name map |
+| `ETaggingInputCommand` | command name map |
 | `ERejectReason` | reject reason map |
 
 ## Core functions

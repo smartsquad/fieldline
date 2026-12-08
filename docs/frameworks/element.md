@@ -1,29 +1,29 @@
 # Custom element
 
-Importing `fieldline` defines three elements:
+Importing `tagging-input` defines three elements:
 
 | Element | Role |
 | --- | --- |
-| `field-line` | The input or textarea. |
-| `field-chip` | One chip, in the draft or in a palette (`source`). |
-| `field-menu` | The suggestion list. The field creates and positions its own. |
+| `tagging-input` | The input or textarea. |
+| `tagging-chip` | One chip, in the draft or in a palette (`source`). |
+| `tagging-menu` | The suggestion list. The field creates and positions its own. |
 
 ```html
-<field-line
+<tagging-input
   id="draft"
   name="draft"
   mode="textarea"
   trigger="@"
   placeholder="Write, or type @"
-></field-line>
+></tagging-input>
 ```
 
 ```ts
-import 'fieldline'
+import 'tagging-input'
 
 const field = document.querySelector('#draft')
 if (!(field instanceof HTMLElement) || !('command' in field)) {
-  throw new Error('field-line is not defined')
+  throw new Error('tagging-input is not defined')
 }
 
 field.chips = [
@@ -51,4 +51,4 @@ Properties `chips`, `mode`, `trigger`, and `placeholder` mirror the attributes, 
 
 The menu element is not something you place by hand unless you are replacing rows inside the one the field owns. Style it with the [variables](/guide/customize). Drive it with [commands](/guide/commands).
 
-`field-chip` attributes for a palette item: `source`, `chip-id`, `label`. Optional `removable` and `draggable`. See [drag and drop](/guide/drag).
+`tagging-chip` attributes for a palette item: `source`, `chip-id`, `label`. Optional `removable` and `draggable`. See [drag and drop](/guide/drag).

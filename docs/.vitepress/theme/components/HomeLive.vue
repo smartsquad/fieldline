@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import type { IChipSpec, IFieldlineHandle } from '../../../../src/js/index'
+import type { IChipSpec, ITaggingInputHandle } from '../../../../src/js/index'
 
 const props = defineProps<{ compact?: boolean }>()
 
@@ -23,8 +23,8 @@ const draftTemplate = ref('')
 const lineTemplate = ref('')
 const lastEvent = ref('Ready')
 
-let draft: IFieldlineHandle | undefined
-let line: IFieldlineHandle | undefined
+let draft: ITaggingInputHandle | undefined
+let line: ITaggingInputHandle | undefined
 let alive = true
 
 function paint(): void {
@@ -32,7 +32,7 @@ function paint(): void {
   lineTemplate.value = line?.getValue().template ?? ''
 }
 
-function watch(handle: IFieldlineHandle, names: readonly string[]): void {
+function watch(handle: ITaggingInputHandle, names: readonly string[]): void {
   for (const name of names) {
     handle.element.addEventListener(name, () => {
       lastEvent.value = name
@@ -45,23 +45,23 @@ onMounted(async () => {
   if (!draftHost.value || !palette.value) {
     return
   }
-  const { EFieldlineEvent, defineFieldlineElements, mountFieldline } = await import('../../../../src/js/index')
+  const { ETaggingInputEvent, defineTaggingInputElements, mountTaggingInput } = await import('../../../../src/js/index')
   if (!alive || !draftHost.value || !palette.value) {
     return
   }
   const names = [
-    EFieldlineEvent.input,
-    EFieldlineEvent.chipInsert,
-    EFieldlineEvent.chipRemove,
-    EFieldlineEvent.chipMove,
-    EFieldlineEvent.menuOpen,
-    EFieldlineEvent.menuSelect,
-    EFieldlineEvent.dragStart,
-    EFieldlineEvent.dragEnd,
-    EFieldlineEvent.reject,
+    ETaggingInputEvent.input,
+    ETaggingInputEvent.chipInsert,
+    ETaggingInputEvent.chipRemove,
+    ETaggingInputEvent.chipMove,
+    ETaggingInputEvent.menuOpen,
+    ETaggingInputEvent.menuSelect,
+    ETaggingInputEvent.dragStart,
+    ETaggingInputEvent.dragEnd,
+    ETaggingInputEvent.reject,
   ]
-  defineFieldlineElements()
-  draft = mountFieldline(draftHost.value, {
+  defineTaggingInputElements()
+  draft = mountTaggingInput(draftHost.value, {
     chips: EChips,
     mode: 'textarea',
     trigger: '@',
@@ -70,7 +70,7 @@ onMounted(async () => {
   })
   watch(draft, names)
   if (!props.compact && lineHost.value) {
-    line = mountFieldline(lineHost.value, {
+    line = mountTaggingInput(lineHost.value, {
       chips: EChips,
       mode: 'input',
       trigger: '@',
@@ -79,7 +79,7 @@ onMounted(async () => {
     watch(line, names)
   }
   for (const spec of EChips) {
-    const chip = document.createElement('field-chip')
+    const chip = document.createElement('tagging-chip')
     chip.setAttribute('source', '')
     chip.setAttribute('chip-id', spec.id)
     chip.setAttribute('label', spec.label)
@@ -99,17 +99,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="fl-live" :class="{ 'is-compact': compact }">
-    <p class="fl-live-kicker">Textarea</p>
-    <div ref="draftHost" class="fl-live-host"></div>
-    <div ref="palette" class="fl-live-palette" aria-label="Chips"></div>
+  <div ref="root" class="tagging-live" :class="{ 'is-compact': compact }">
+    <p class="tagging-live-kicker">Textarea</p>
+    <div ref="draftHost" class="tagging-live-host"></div>
+    <div ref="palette" class="tagging-live-palette" aria-label="Chips"></div>
     <template v-if="!compact">
-      <p class="fl-live-kicker">Input</p>
-      <div ref="lineHost" class="fl-live-host"></div>
-      <p class="fl-live-kicker">Template</p>
-      <pre class="fl-live-template">{{ draftTemplate }}</pre>
-      <pre v-if="lineTemplate" class="fl-live-template">{{ lineTemplate }}</pre>
-      <p class="fl-live-event">{{ lastEvent }}</p>
+      <p class="tagging-live-kicker">Input</p>
+      <div ref="lineHost" class="tagging-live-host"></div>
+      <p class="tagging-live-kicker">Template</p>
+      <pre class="tagging-live-template">{{ draftTemplate }}</pre>
+      <pre v-if="lineTemplate" class="tagging-live-template">{{ lineTemplate }}</pre>
+      <p class="tagging-live-event">{{ lastEvent }}</p>
     </template>
   </div>
 </template>

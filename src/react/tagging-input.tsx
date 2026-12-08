@@ -1,18 +1,18 @@
 import { useLayoutEffect, useRef, type ReactElement, type Ref } from 'react'
 import { valueKey, type IFieldValue } from '../core'
-import type { IFieldlineOptions } from '../js/field-line'
-import { mountFieldline, type IFieldlineHandle } from '../js/mount'
+import type { ITaggingInputOptions } from '../js/tagging-input'
+import { mountTaggingInput, type ITaggingInputHandle } from '../js/mount'
 
-export interface IFieldlineProps extends IFieldlineOptions {
+export interface ITaggingInputProps extends ITaggingInputOptions {
   className?: string
-  fieldRef?: Ref<IFieldlineHandle | null>
-  onReady?: (handle: IFieldlineHandle) => void
+  fieldRef?: Ref<ITaggingInputHandle | null>
+  onReady?: (handle: ITaggingInputHandle) => void
   onInput?: (value: IFieldValue) => void
   onChange?: (value: IFieldValue) => void
   onReject?: (reason: string) => void
 }
 
-export function Fieldline({
+export function TaggingInput({
   className,
   fieldRef,
   onReady,
@@ -35,9 +35,9 @@ export function Fieldline({
   renderMenuItem,
   renderMenuEmpty,
   renderGhost,
-}: IFieldlineProps): ReactElement {
+}: ITaggingInputProps): ReactElement {
   const hostRef = useRef<HTMLDivElement>(null)
-  const handleRef = useRef<IFieldlineHandle | null>(null)
+  const handleRef = useRef<ITaggingInputHandle | null>(null)
   const onReadyRef = useRef(onReady)
   const onInputRef = useRef(onInput)
   const onChangeRef = useRef(onChange)
@@ -52,7 +52,7 @@ export function Fieldline({
     if (!host) {
       return
     }
-    const handle = mountFieldline(host, {
+    const handle = mountTaggingInput(host, {
       value,
       chips,
       template,
@@ -85,13 +85,13 @@ export function Fieldline({
       const detail = (event as CustomEvent<{ reason: string }>).detail
       onRejectRef.current?.(detail.reason)
     }
-    handle.element.addEventListener('fieldline-input', onFieldInput)
-    handle.element.addEventListener('fieldline-change', onFieldChange)
-    handle.element.addEventListener('fieldline-reject', onFieldReject)
+    handle.element.addEventListener('tagging-input-input', onFieldInput)
+    handle.element.addEventListener('tagging-input-change', onFieldChange)
+    handle.element.addEventListener('tagging-input-reject', onFieldReject)
     return () => {
-      handle.element.removeEventListener('fieldline-input', onFieldInput)
-      handle.element.removeEventListener('fieldline-change', onFieldChange)
-      handle.element.removeEventListener('fieldline-reject', onFieldReject)
+      handle.element.removeEventListener('tagging-input-input', onFieldInput)
+      handle.element.removeEventListener('tagging-input-change', onFieldChange)
+      handle.element.removeEventListener('tagging-input-reject', onFieldReject)
       assignRef(fieldRef, null)
       handle.destroy()
       handleRef.current = null
@@ -145,7 +145,7 @@ export function Fieldline({
   return <div ref={hostRef} className={className} />
 }
 
-function assignRef(fieldRef: Ref<IFieldlineHandle | null> | undefined, handle: IFieldlineHandle | null): void {
+function assignRef(fieldRef: Ref<ITaggingInputHandle | null> | undefined, handle: ITaggingInputHandle | null): void {
   if (!fieldRef) {
     return
   }

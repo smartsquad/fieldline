@@ -1,5 +1,5 @@
 {
-  "name": "fieldline",
+  "name": "tagging-input",
   "version": "1.0.0",
   "description": "Open-source editor for inputs and textareas that hold chips: drag one in, or type @ and pick from the menu.",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "type": "module",
   "sideEffects": [
     "./dist/js/index.js",
-    "./dist/iife/fieldline.global.js"
+    "./dist/iife/tagging-input.global.js"
   ],
   "files": [
     "dist",
@@ -20,11 +20,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/smartsquad/fieldline.git"
+    "url": "git+https://github.com/smartsquad/tagging-input.git"
   },
-  "homepage": "https://smartsquad.github.io/fieldline/",
+  "homepage": "https://smartsquad.github.io/tagging-input/",
   "bugs": {
-    "url": "https://github.com/smartsquad/fieldline/issues"
+    "url": "https://github.com/smartsquad/tagging-input/issues"
   },
   "keywords": [
     "chips",
@@ -65,13 +65,13 @@
     },
     "./svelte": {
       "types": "./dist/svelte/component.d.ts",
-      "svelte": "./dist/svelte/Fieldline.svelte",
+      "svelte": "./dist/svelte/TaggingInput.svelte",
       "default": "./dist/svelte/index.js"
     },
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/iife/fieldline.global.js",
-  "jsdelivr": "./dist/iife/fieldline.global.js",
+  "unpkg": "./dist/iife/tagging-input.global.js",
+  "jsdelivr": "./dist/iife/tagging-input.global.js",
   "peerDependencies": {
     "react": ">=18",
     "svelte": ">=5",
@@ -90,7 +90,7 @@
   },
   "scripts": {
     "dev": "vitepress dev docs --host 127.0.0.1 --port 5173",
-    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly && mkdir -p dist/svelte && cp src/svelte/Fieldline.svelte dist/svelte/Fieldline.svelte && cp src/svelte/component.d.ts dist/svelte/component.d.ts",
+    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly && mkdir -p dist/svelte && cp src/svelte/TaggingInput.svelte dist/svelte/TaggingInput.svelte && cp src/svelte/component.d.ts dist/svelte/component.d.ts",
     "test": "vitest run",
     "test:dist": "vitest run --config vitest.dist.config.ts",
     "lint": "eslint .",

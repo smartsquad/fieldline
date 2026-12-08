@@ -1,7 +1,7 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropType } from 'vue'
-import { EFieldlineEvent, valueKey, type IChipSpec, type IFieldValue, type TFieldMode, type TSegment } from '../core'
-import type { IFieldlineOptions } from '../js/field-line'
-import { mountFieldline, type IFieldlineHandle } from '../js/mount'
+import { ETaggingInputEvent, valueKey, type IChipSpec, type IFieldValue, type TFieldMode, type TSegment } from '../core'
+import type { ITaggingInputOptions } from '../js/tagging-input'
+import { mountTaggingInput, type ITaggingInputHandle } from '../js/mount'
 
 function readOptions(props: {
   chips: readonly IChipSpec[]
@@ -14,12 +14,12 @@ function readOptions(props: {
   maxChips?: number
   allowDuplicates: boolean
   pasteTokens: boolean
-  renderChip?: IFieldlineOptions['renderChip']
-  renderMenuItem?: IFieldlineOptions['renderMenuItem']
-  renderMenuEmpty?: IFieldlineOptions['renderMenuEmpty']
-  renderGhost?: IFieldlineOptions['renderGhost']
-  serializeChip?: IFieldlineOptions['serializeChip']
-}): IFieldlineOptions {
+  renderChip?: ITaggingInputOptions['renderChip']
+  renderMenuItem?: ITaggingInputOptions['renderMenuItem']
+  renderMenuEmpty?: ITaggingInputOptions['renderMenuEmpty']
+  renderGhost?: ITaggingInputOptions['renderGhost']
+  serializeChip?: ITaggingInputOptions['serializeChip']
+}): ITaggingInputOptions {
   return {
     chips: props.chips,
     mode: props.mode,
@@ -39,8 +39,8 @@ function readOptions(props: {
   }
 }
 
-export const Fieldline = defineComponent({
-  name: 'Fieldline',
+export const TaggingInput = defineComponent({
+  name: 'TaggingInput',
   props: {
     chips: { type: Array as PropType<readonly IChipSpec[]>, default: () => [] },
     modelValue: { type: Array as PropType<readonly TSegment[] | undefined>, default: undefined },
@@ -52,32 +52,32 @@ export const Fieldline = defineComponent({
     maxChips: { type: Number, default: undefined },
     allowDuplicates: { type: Boolean, default: true },
     pasteTokens: { type: Boolean, default: true },
-    renderChip: { type: Function as PropType<IFieldlineOptions['renderChip']>, default: undefined },
-    renderMenuItem: { type: Function as PropType<IFieldlineOptions['renderMenuItem']>, default: undefined },
-    renderMenuEmpty: { type: Function as PropType<IFieldlineOptions['renderMenuEmpty']>, default: undefined },
-    renderGhost: { type: Function as PropType<IFieldlineOptions['renderGhost']>, default: undefined },
-    serializeChip: { type: Function as PropType<IFieldlineOptions['serializeChip']>, default: undefined },
+    renderChip: { type: Function as PropType<ITaggingInputOptions['renderChip']>, default: undefined },
+    renderMenuItem: { type: Function as PropType<ITaggingInputOptions['renderMenuItem']>, default: undefined },
+    renderMenuEmpty: { type: Function as PropType<ITaggingInputOptions['renderMenuEmpty']>, default: undefined },
+    renderGhost: { type: Function as PropType<ITaggingInputOptions['renderGhost']>, default: undefined },
+    serializeChip: { type: Function as PropType<ITaggingInputOptions['serializeChip']>, default: undefined },
   },
-  emits: [...Object.values(EFieldlineEvent), 'update:modelValue'],
+  emits: [...Object.values(ETaggingInputEvent), 'update:modelValue'],
   setup(props, { emit, expose }) {
     const host = ref<HTMLElement | null>(null)
-    let handle: IFieldlineHandle | undefined
+    let handle: ITaggingInputHandle | undefined
 
     onMounted(() => {
       if (!host.value) {
         return
       }
-      handle = mountFieldline(host.value, readOptions(props))
+      handle = mountTaggingInput(host.value, readOptions(props))
       expose({
         element: handle.element,
         command: handle.command,
         getValue: handle.getValue,
       })
-      for (const name of Object.values(EFieldlineEvent)) {
+      for (const name of Object.values(ETaggingInputEvent)) {
         handle.element.addEventListener(name, (event) => {
           const detail = (event as CustomEvent<{ value?: IFieldValue }>).detail
           emit(name, detail)
-          if (name === EFieldlineEvent.input && detail?.value) {
+          if (name === ETaggingInputEvent.input && detail?.value) {
             emit('update:modelValue', detail.value.segments)
           }
         })

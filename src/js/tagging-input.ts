@@ -2,13 +2,13 @@ import {
   ECaretProbe,
   EDefaultTrigger,
   EDragMime,
-  EFieldlineCommand,
-  EFieldlineEvent,
+  ETaggingInputCommand,
+  ETaggingInputEvent,
   ERejectReason,
   EZeroWidthSpace,
 } from '../core/constants'
 import { filterChips } from '../core/filter'
-import { FieldlineHistory } from '../core/history'
+import { TaggingInputHistory } from '../core/history'
 import {
   caretEnd,
   chipSegment,
@@ -39,6 +39,7 @@ import {
   endRange,
   findChip,
   insertChipNode,
+  insertFragment,
   placeCaretAfter,
   placeCaretAtEnd,
   rangeFromPoint,
@@ -49,9 +50,10 @@ import {
   serializeEditor,
 } from './dom'
 import { readDragPayload } from './drag'
-import type { FieldChipElement } from './field-chip'
-import type { FieldMenuElement } from './field-menu'
-import { ensureFieldlineStyles } from './style'
+import type { TaggingChipElement } from './tagging-chip'
+import type { TaggingMenuElement } from './tagging-menu'
+import { asCaret, asChip, asChipList, asRecord, asSegments, parseChipsAttribute, payloadToSpec } from './parse'
+import { ensureTaggingInputStyles } from './style'
 import {
   createDefaultChipView,
   createDefaultGhost,
@@ -61,7 +63,7 @@ import {
   type TMenuItemRenderer,
 } from './view'
 
-export interface IFieldlineOptions {
+export interface ITaggingInputOptions {
   chips?: readonly IChipSpec[]
   value?: readonly TSegment[]
   template?: string
@@ -93,7 +95,7 @@ interface IWriteOptions {
   emit?: boolean
 }
 
-export class FieldLineElement extends HTMLElement {
+export class TaggingInputElement extends HTMLElement {
   static formAssociated = true
 
   static get observedAttributes(): string[] {
@@ -102,9 +104,9 @@ export class FieldLineElement extends HTMLElement {
 
   readonly editor: HTMLDivElement
 
-  readonly menu: FieldMenuElement
+  readonly menu: TaggingMenuElement
 
-  private readonly history = new FieldlineHistory()
+  private readonly history = new TaggingInputHistory()
 
   private readonly internals: ElementInternals | null
 
@@ -150,15 +152,15 @@ export class FieldLineElement extends HTMLElement {
     super()
     this.internals = 'attachInternals' in this ? this.attachInternals() : null
     this.editor = document.createElement('div')
-    this.editor.className = 'fl-editor'
+    this.editor.className = 'tagging-editor'
     this.editor.contentEditable = 'true'
     this.editor.spellcheck = false
     this.editor.setAttribute('role', 'textbox')
     this.editor.setAttribute('aria-multiline', 'true')
     this.editor.setAttribute('aria-autocomplete', 'list')
     this.editor.setAttribute('aria-expanded', 'false')
-    this.menu = document.createElement('field-menu') as FieldMenuElement
-    this.menu.id = `fl-menu-${createInstanceId()}`
+    this.menu = document.createElement('tagging-menu') as TaggingMenuElement
+    this.menu.id = `tagging-menu-${createInstanceId()}`
     this.editor.setAttribute('aria-controls', this.menu.id)
   }
 
@@ -199,7 +201,7 @@ export class FieldLineElement extends HTMLElement {
   }
 
   connectedCallback(): void {
-    ensureFieldlineStyles()
+    ensureTaggingInputStyles()
     const preset = [...this.childNodes].filter((node) => node !== this.editor && node !== this.menu)
     this.append(this.editor, this.menu)
     for (const node of preset) {
@@ -220,7 +222,7 @@ export class FieldLineElement extends HTMLElement {
     })
     if (!this.hasAttribute('ready')) {
       this.setAttribute('ready', '')
-      this.emit(EFieldlineEvent.ready, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.ready, { value: this.getValue() })
     }
   }
 
@@ -246,7 +248,7 @@ export class FieldLineElement extends HTMLElement {
     }
   }
 
-  configure(options: IFieldlineOptions): void {
+  configure(options: ITaggingInputOptions): void {
     if (options.chips) {
       this.catalog = [...options.chips]
     }
@@ -298,7 +300,7 @@ export class FieldLineElement extends HTMLElement {
 
   command(name: string, ...args: unknown[]): unknown {
     const detail: ICommandDetail = { command: name, args, internal: true }
-    const event = new CustomEvent<ICommandDetail>(EFieldlineEvent.command, {
+    const event = new CustomEvent<ICommandDetail>(ETaggingInputEvent.command, {
       detail,
       bubbles: true,
       composed: true,
@@ -344,7 +346,7 @@ export class FieldLineElement extends HTMLElement {
     this.previous = this.read()
     this.sync()
     if (options.emit !== false && changed) {
-      this.emit(EFieldlineEvent.input, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     }
   }
 
@@ -367,7 +369,7 @@ export class FieldLineElement extends HTMLElement {
       return null
     }
     const segment = chipSegment(spec)
-    if (!this.request(EFieldlineEvent.beforeChipInsert, { chip: segment })) {
+    if (!this.request(ETaggingInputEvent.beforeChipInsert, { chip: segment })) {
       this.reject(ERejectReason.cancelled)
       return null
     }
@@ -379,7 +381,7 @@ export class FieldLineElement extends HTMLElement {
     if (placed) {
       placeCaretAfter(placed)
     }
-    this.emit(EFieldlineEvent.chipInsert, { chip: segment, value: this.getValue() })
+    this.emit(ETaggingInputEvent.chipInsert, { chip: segment, value: this.getValue() })
     this.closeMenu()
     return segment
   }
@@ -393,7 +395,7 @@ export class FieldLineElement extends HTMLElement {
       return false
     }
     const segment = segmentFromChip(chip)
-    if (!this.request(EFieldlineEvent.beforeChipRemove, { chip: segment })) {
+    if (!this.request(ETaggingInputEvent.beforeChipRemove, { chip: segment })) {
       this.reject(ERejectReason.cancelled)
       return false
     }
@@ -404,8 +406,8 @@ export class FieldLineElement extends HTMLElement {
     this.writing = false
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
-    this.emit(EFieldlineEvent.chipRemove, { chip: segment, value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.chipRemove, { chip: segment, value: this.getValue() })
     return true
   }
 
@@ -418,13 +420,13 @@ export class FieldLineElement extends HTMLElement {
     if (!segment || segment.type !== 'chip') {
       return false
     }
-    if (!this.request(EFieldlineEvent.beforeChipMove, { chip: segment })) {
+    if (!this.request(ETaggingInputEvent.beforeChipMove, { chip: segment })) {
       this.reject(ERejectReason.cancelled)
       return false
     }
     const next = moveChip(current, instanceId, to ?? this.currentCaret())
     this.setValue(next, { history: true, caretInstanceId: instanceId })
-    this.emit(EFieldlineEvent.chipMove, { chip: segment, value: this.getValue() })
+    this.emit(ETaggingInputEvent.chipMove, { chip: segment, value: this.getValue() })
     return true
   }
 
@@ -461,7 +463,7 @@ export class FieldLineElement extends HTMLElement {
     this.editor.setAttribute('aria-expanded', 'false')
     this.editor.removeAttribute('aria-activedescendant')
     this.unbindOutside()
-    this.emit(EFieldlineEvent.menuClose, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.menuClose, { value: this.getValue() })
   }
 
   selectSuggestion(id: string): IChipSegment | null {
@@ -474,7 +476,7 @@ export class FieldLineElement extends HTMLElement {
       return null
     }
     const segment = chipSegment(spec)
-    if (!this.request(EFieldlineEvent.beforeMenuSelect, { chip: segment, id })) {
+    if (!this.request(ETaggingInputEvent.beforeMenuSelect, { chip: segment, id })) {
       this.reject(ERejectReason.cancelled)
       return null
     }
@@ -487,7 +489,7 @@ export class FieldLineElement extends HTMLElement {
       this.reject(ERejectReason.maxChips)
       return null
     }
-    if (!this.request(EFieldlineEvent.beforeChipInsert, { chip: segment })) {
+    if (!this.request(ETaggingInputEvent.beforeChipInsert, { chip: segment })) {
       this.reject(ERejectReason.cancelled)
       return null
     }
@@ -502,14 +504,14 @@ export class FieldLineElement extends HTMLElement {
       this.writing = false
       this.previous = this.read()
       this.sync()
-      this.emit(EFieldlineEvent.input, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     } else {
       const next = insertSegment(this.read(), segment, this.currentCaret())
       this.setValue(next, { history: true, caretInstanceId: segment.instanceId })
     }
     const placed = this.read().find((item) => item.type === 'chip' && item.instanceId === segment.instanceId) ?? segment
-    this.emit(EFieldlineEvent.menuSelect, { chip: placed, id, value: this.getValue() })
-    this.emit(EFieldlineEvent.chipInsert, { chip: placed, value: this.getValue() })
+    this.emit(ETaggingInputEvent.menuSelect, { chip: placed, id, value: this.getValue() })
+    this.emit(ETaggingInputEvent.chipInsert, { chip: placed, value: this.getValue() })
     this.editor.focus()
     return segment
   }
@@ -532,7 +534,7 @@ export class FieldLineElement extends HTMLElement {
       if (!segment.draggable) {
         return false
       }
-      if (!this.request(EFieldlineEvent.beforeChipMove, { chip: segment })) {
+      if (!this.request(ETaggingInputEvent.beforeChipMove, { chip: segment })) {
         this.reject(ERejectReason.cancelled)
         return false
       }
@@ -543,15 +545,15 @@ export class FieldLineElement extends HTMLElement {
       this.writing = false
       this.previous = this.read()
       this.sync()
-      this.emit(EFieldlineEvent.input, { value: this.getValue() })
-      this.emit(EFieldlineEvent.chipMove, { chip: segment, value: this.getValue() })
+      this.emit(ETaggingInputEvent.input, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.chipMove, { chip: segment, value: this.getValue() })
       return true
     }
     return this.insertChipAtRange(payloadToSpec(payload), range)
   }
 
   private bind(): void {
-    this.addEventListener(EFieldlineEvent.command, (event) => {
+    this.addEventListener(ETaggingInputEvent.command, (event) => {
       if (this.handlingCommand) {
         return
       }
@@ -563,11 +565,11 @@ export class FieldLineElement extends HTMLElement {
     })
     this.editor.addEventListener('focus', () => {
       setActiveField(this)
-      this.emit(EFieldlineEvent.focus, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.focus, { value: this.getValue() })
     })
     this.editor.addEventListener('blur', () => {
-      this.emit(EFieldlineEvent.blur, { value: this.getValue() })
-      this.emit(EFieldlineEvent.change, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.blur, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.change, { value: this.getValue() })
     })
     this.editor.addEventListener('input', () => this.onInput())
     this.editor.addEventListener('keydown', (event) => this.onKeyDown(event))
@@ -609,21 +611,21 @@ export class FieldLineElement extends HTMLElement {
 
   private runCommand(name: string, args: readonly unknown[]): unknown {
     switch (name) {
-      case EFieldlineCommand.focus:
+      case ETaggingInputCommand.focus:
         this.editor.focus()
         return true
-      case EFieldlineCommand.blur:
+      case ETaggingInputCommand.blur:
         this.editor.blur()
         return true
-      case EFieldlineCommand.getValue:
+      case ETaggingInputCommand.getValue:
         return this.getValue()
-      case EFieldlineCommand.setValue:
+      case ETaggingInputCommand.setValue:
         this.setValue(asSegments(args[0]), { history: true })
         return this.getValue()
-      case EFieldlineCommand.loadTemplate:
+      case ETaggingInputCommand.loadTemplate:
         this.loadTemplate(String(args[0] ?? ''), { history: true })
         return this.getValue()
-      case EFieldlineCommand.insertChip: {
+      case ETaggingInputCommand.insertChip: {
         const spec = asChip(args[0])
         if (!spec) {
           this.reject(ERejectReason.unknownChip)
@@ -631,58 +633,58 @@ export class FieldLineElement extends HTMLElement {
         }
         return this.insertChip(spec, asCaret(args[1]))
       }
-      case EFieldlineCommand.removeChip:
+      case ETaggingInputCommand.removeChip:
         return this.removeChip(String(args[0] ?? ''))
-      case EFieldlineCommand.moveChip: {
+      case ETaggingInputCommand.moveChip: {
         const request = asRecord(args[0])
         const instanceId = typeof request?.instanceId === 'string' ? request.instanceId : String(args[0] ?? '')
         return this.moveChipTo(instanceId, asCaret(request?.to ?? args[1]))
       }
-      case EFieldlineCommand.insertText:
+      case ETaggingInputCommand.insertText:
         this.insertTextValue(String(args[0] ?? ''), asCaret(args[1]))
         return this.getValue()
-      case EFieldlineCommand.deleteSelection:
+      case ETaggingInputCommand.deleteSelection:
         return this.deleteSelection()
-      case EFieldlineCommand.openMenu:
+      case ETaggingInputCommand.openMenu:
         this.openMenu(typeof args[0] === 'string' ? args[0] : undefined)
         return this.menu.opened
-      case EFieldlineCommand.closeMenu:
+      case ETaggingInputCommand.closeMenu:
         this.closeMenu()
         return true
-      case EFieldlineCommand.moveMenu: {
+      case ETaggingInputCommand.moveMenu: {
         const spec = this.menu.move(Number(args[0] ?? 1))
         this.syncActiveDescendant()
         if (spec) {
-          this.emit(EFieldlineEvent.menuHighlight, { chip: spec, query: this.menu.query })
+          this.emit(ETaggingInputEvent.menuHighlight, { chip: spec, query: this.menu.query })
         }
         return spec
       }
-      case EFieldlineCommand.selectSuggestion:
+      case ETaggingInputCommand.selectSuggestion:
         return this.selectSuggestion(String(args[0] ?? this.menu.activeSpec()?.id ?? ''))
-      case EFieldlineCommand.setMenuItems:
+      case ETaggingInputCommand.setMenuItems:
         this.setMenuItems(asChipList(args[0]))
         return this.menu.list
-      case EFieldlineCommand.setChips:
+      case ETaggingInputCommand.setChips:
         this.setChips(asChipList(args[0]))
         return this.catalog
-      case EFieldlineCommand.setTrigger:
+      case ETaggingInputCommand.setTrigger:
         this.setTrigger(String(args[0] ?? EDefaultTrigger))
         return this.triggerValue
-      case EFieldlineCommand.setMode:
+      case ETaggingInputCommand.setMode:
         this.setMode(args[0] === 'input' ? 'input' : 'textarea')
         return this.modeValue
-      case EFieldlineCommand.setPlaceholder:
+      case ETaggingInputCommand.setPlaceholder:
         this.setPlaceholder(String(args[0] ?? ''))
         return this.placeholderValue
-      case EFieldlineCommand.clear:
+      case ETaggingInputCommand.clear:
         this.setValue([], { history: true })
         this.closeMenu()
         return this.getValue()
-      case EFieldlineCommand.undo:
+      case ETaggingInputCommand.undo:
         return this.undo()
-      case EFieldlineCommand.redo:
+      case ETaggingInputCommand.redo:
         return this.redo()
-      case EFieldlineCommand.selectAll:
+      case ETaggingInputCommand.selectAll:
         this.selectAll()
         return true
       default:
@@ -700,7 +702,7 @@ export class FieldLineElement extends HTMLElement {
       this.history.push(this.previous)
       this.previous = next
       this.sync()
-      this.emit(EFieldlineEvent.input, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     }
     this.captureTrigger()
   }
@@ -724,7 +726,7 @@ export class FieldLineElement extends HTMLElement {
     if (this.menu.opened) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault()
-        this.command(EFieldlineCommand.moveMenu, event.key === 'ArrowDown' ? 1 : -1)
+        this.command(ETaggingInputCommand.moveMenu, event.key === 'ArrowDown' ? 1 : -1)
         return
       }
       if (event.key === 'Enter' || event.key === 'Tab') {
@@ -743,7 +745,7 @@ export class FieldLineElement extends HTMLElement {
     }
     if (event.key === 'Enter' && this.modeValue === 'input') {
       event.preventDefault()
-      this.emit(EFieldlineEvent.change, { value: this.getValue() })
+      this.emit(ETaggingInputEvent.change, { value: this.getValue() })
       return
     }
     if (event.key !== 'Backspace' && event.key !== 'Delete') {
@@ -774,7 +776,7 @@ export class FieldLineElement extends HTMLElement {
     if (this.modeValue === 'input') {
       text = text.replace(/\r?\n/g, ' ')
     }
-    this.emit(EFieldlineEvent.paste, { text })
+    this.emit(ETaggingInputEvent.paste, { text })
     const range = selectionRange(this.editor) ?? endRange(this.editor)
     const previous = this.read()
     this.history.push(previous)
@@ -791,7 +793,7 @@ export class FieldLineElement extends HTMLElement {
     this.writing = false
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     this.captureTrigger()
   }
 
@@ -820,17 +822,17 @@ export class FieldLineElement extends HTMLElement {
     this.menuOverride = null
     const opened = this.showMenu(match.query, !this.menu.opened)
     if (opened) {
-      this.emit(EFieldlineEvent.trigger, { trigger: match.trigger, query: match.query })
+      this.emit(ETaggingInputEvent.trigger, { trigger: match.trigger, query: match.query })
     }
   }
 
   private showMenu(query: string, announce: boolean): boolean {
     const items = this.menuOverride ?? filterChips(this.catalog, query)
-    if (announce && !this.request(EFieldlineEvent.beforeMenuOpen, { query, items })) {
+    if (announce && !this.request(ETaggingInputEvent.beforeMenuOpen, { query, items })) {
       this.reject(ERejectReason.cancelled)
       return false
     }
-    this.emit(EFieldlineEvent.menuQuery, { query, items })
+    this.emit(ETaggingInputEvent.menuQuery, { query, items })
     const shown = this.menuOverride ?? filterChips(this.catalog, query)
     this.menu.render(shown, query, 0)
     this.menu.open()
@@ -839,7 +841,7 @@ export class FieldLineElement extends HTMLElement {
     this.syncActiveDescendant()
     this.bindOutside()
     if (announce) {
-      this.emit(EFieldlineEvent.menuOpen, { query, items: shown })
+      this.emit(ETaggingInputEvent.menuOpen, { query, items: shown })
     }
     return true
   }
@@ -870,7 +872,7 @@ export class FieldLineElement extends HTMLElement {
       return false
     }
     const segment = chipSegment(spec)
-    if (!this.request(EFieldlineEvent.beforeChipInsert, { chip: segment })) {
+    if (!this.request(ETaggingInputEvent.beforeChipInsert, { chip: segment })) {
       this.reject(ERejectReason.cancelled)
       return false
     }
@@ -881,8 +883,8 @@ export class FieldLineElement extends HTMLElement {
     this.writing = false
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
-    this.emit(EFieldlineEvent.chipInsert, { chip: segment, value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.chipInsert, { chip: segment, value: this.getValue() })
     return true
   }
 
@@ -898,7 +900,7 @@ export class FieldLineElement extends HTMLElement {
     placeCaretAtEnd(this.editor)
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     return true
   }
 
@@ -914,7 +916,7 @@ export class FieldLineElement extends HTMLElement {
     placeCaretAtEnd(this.editor)
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     return true
   }
 
@@ -930,7 +932,7 @@ export class FieldLineElement extends HTMLElement {
     this.writing = false
     this.previous = this.read()
     this.sync()
-    this.emit(EFieldlineEvent.input, { value: this.getValue() })
+    this.emit(ETaggingInputEvent.input, { value: this.getValue() })
     return true
   }
 
@@ -943,9 +945,9 @@ export class FieldLineElement extends HTMLElement {
   }
 
   private createChip(segment: IChipSegment): HTMLElement {
-    const chip = document.createElement('field-chip') as FieldChipElement
+    const chip = document.createElement('tagging-chip') as TaggingChipElement
     chip.contentEditable = 'false'
-    chip.dataset.flReady = 'true'
+    chip.dataset.taggingReady = 'true'
     chip.dataset.instanceId = segment.instanceId
     chip.dataset.chipId = segment.id
     chip.dataset.chipLabel = segment.label
@@ -1132,100 +1134,6 @@ export class FieldLineElement extends HTMLElement {
   }
 
   private reject(reason: TRejectReason): void {
-    this.emit(EFieldlineEvent.reject, { reason, value: this.getValue() })
+    this.emit(ETaggingInputEvent.reject, { reason, value: this.getValue() })
   }
-}
-
-function insertFragment(
-  editor: HTMLElement,
-  range: Range,
-  segments: readonly TSegment[],
-  createChip: (segment: IChipSegment) => HTMLElement,
-): void {
-  const holder = document.createElement('div')
-  renderSegments(holder, segments, createChip)
-  const anchor = document.createTextNode('')
-  range.collapse(true)
-  range.insertNode(anchor)
-  while (holder.firstChild) {
-    anchor.before(holder.firstChild)
-  }
-  anchor.remove()
-  editor.focus()
-  placeCaretAtEnd(editor)
-}
-
-function payloadToSpec(payload: IDragPayload): IChipSpec {
-  const spec: IChipSpec = {
-    id: payload.id,
-    label: payload.label,
-  }
-  if (payload.data) {
-    spec.data = payload.data
-  }
-  if (payload.removable === false) {
-    spec.removable = false
-  }
-  if (payload.draggable === false) {
-    spec.draggable = false
-  }
-  return spec
-}
-
-function parseChipsAttribute(raw: string): IChipSpec[] {
-  try {
-    const parsed = JSON.parse(raw) as unknown
-    return asChipList(parsed)
-  } catch {
-    return []
-  }
-}
-
-function asChipList(value: unknown): IChipSpec[] {
-  if (!Array.isArray(value)) {
-    return []
-  }
-  return value.map(asChip).filter((chip): chip is IChipSpec => chip !== null)
-}
-
-function asChip(value: unknown): IChipSpec | null {
-  if (!value || typeof value !== 'object') {
-    return null
-  }
-  const record = value as IChipSpec
-  if (typeof record.id !== 'string' || typeof record.label !== 'string') {
-    return null
-  }
-  return record
-}
-
-function asSegments(value: unknown): TSegment[] {
-  if (!Array.isArray(value)) {
-    return []
-  }
-  return value.filter((segment): segment is TSegment => {
-    if (!segment || typeof segment !== 'object') {
-      return false
-    }
-    const record = segment as TSegment
-    return record.type === 'text' || record.type === 'chip'
-  })
-}
-
-function asCaret(value: unknown): ICaret | undefined {
-  if (!value || typeof value !== 'object') {
-    return undefined
-  }
-  const record = value as ICaret
-  if (typeof record.segment !== 'number' || typeof record.offset !== 'number') {
-    return undefined
-  }
-  return record
-}
-
-function asRecord(value: unknown): Record<string, unknown> | null {
-  if (!value || typeof value !== 'object') {
-    return null
-  }
-  return value as Record<string, unknown>
 }

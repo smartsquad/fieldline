@@ -2,7 +2,7 @@ import { EHistoryLimit } from './constants'
 import { cloneSegments, valueKey } from './segments'
 import type { TSegment } from './types'
 
-export class FieldlineHistory {
+export class TaggingInputHistory {
   private undoStack: TSegment[][] = []
 
   private redoStack: TSegment[][] = []

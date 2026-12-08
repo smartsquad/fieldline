@@ -8,7 +8,7 @@ export function createInstanceId(): string {
     return crypto.randomUUID()
   }
   instanceCounter += 1
-  return `fl-${instanceCounter}`
+  return `tagging-${instanceCounter}`
 }
 
 export function chipSegment(spec: IChipSpec, instanceId = createInstanceId()): IChipSegment {

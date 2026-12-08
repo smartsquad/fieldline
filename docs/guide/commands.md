@@ -1,11 +1,11 @@
 # Commands
 
-Every mutation the keyboard can do is also a command. Call it on the element, or dispatch `fieldline-command` and read `detail.result` after `dispatchEvent` returns.
+Every mutation the keyboard can do is also a command. Call it on the element, or dispatch `tagging-input-command` and read `detail.result` after `dispatchEvent` returns.
 
 ```ts
 const chip = field.command('insertChip', { id: 'user', label: 'User' })
 
-const event = new CustomEvent('fieldline-command', {
+const event = new CustomEvent('tagging-input-command', {
   detail: {
     command: 'removeChip',
     args: [chip.instanceId],
@@ -14,7 +14,7 @@ const event = new CustomEvent('fieldline-command', {
 field.dispatchEvent(event)
 ```
 
-`command()` also dispatches `fieldline-command` with `detail.internal: true` so observers can see it. That dispatch does not run the command a second time.
+`command()` also dispatches `tagging-input-command` with `detail.internal: true` so observers can see it. That dispatch does not run the command a second time.
 
 Calling `command` while the field is `disabled` or `readonly` rejects the edit. `setValue` and `loadTemplate` still write, so a host can show a draft the person cannot change.
 
@@ -46,7 +46,7 @@ Calling `command` while the field is `disabled` or `readonly` rejects the edit. 
 | `redo` | | `boolean` |
 | `selectAll` | | `true` |
 
-An unknown name dispatches `fieldline-reject` with `reason: 'unknown-command'` and returns `null`.
+An unknown name dispatches `tagging-input-reject` with `reason: 'unknown-command'` and returns `null`.
 
 ## Carets
 
@@ -69,7 +69,7 @@ Chip commands, typing, paste, undo, and redo share one stack of 100 snapshots. C
 
 ## Reject reasons
 
-`fieldline-reject` carries `reason`:
+`tagging-input-reject` carries `reason`:
 
 | Reason | When |
 | --- | --- |
@@ -81,6 +81,6 @@ Chip commands, typing, paste, undo, and redo share one stack of 100 snapshots. C
 | `unknown-chip` | `selectSuggestion` or `insertChip` got a spec the field cannot use. |
 | `cancelled` | A `before-*` listener called `preventDefault()`. |
 
-The same names are `EFieldlineCommand` and `ERejectReason` on the `fieldline` and `fieldline/core` entries.
+The same names are `ETaggingInputCommand` and `ERejectReason` on the `tagging-input` and `tagging-input/core` entries.
 
 Pair this page with [events](/guide/events).

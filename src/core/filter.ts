@@ -1,5 +1,10 @@
 import type { IChipSpec } from './types'
 
+export interface IChipGroup {
+  group: string
+  items: IChipSpec[]
+}
+
 export function chipHaystack(spec: IChipSpec): string {
   return [spec.label, spec.id, spec.group ?? '', spec.description ?? '', ...(spec.keywords ?? [])]
     .join('\n')
@@ -19,11 +24,6 @@ export function chipMatches(spec: IChipSpec, query: string): boolean {
 
 export function filterChips(chips: readonly IChipSpec[], query: string): IChipSpec[] {
   return chips.filter((spec) => chipMatches(spec, query))
-}
-
-export interface IChipGroup {
-  group: string
-  items: IChipSpec[]
 }
 
 /** Groups follow first-seen order. Chips with no group share the empty group, and that group leads. */

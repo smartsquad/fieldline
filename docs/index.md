@@ -24,7 +24,7 @@ features:
     details: The trigger is @ unless you set another one. Arrow keys move, Enter inserts, Escape closes.
     link: /guide/menu
   - title: One editor, four hosts
-    details: field-line, field-chip, and field-menu are custom elements. React, Vue, and Svelte only mount them.
+    details: "tagging-input, tagging-chip, and tagging-menu are custom elements. React, Vue, and Svelte only mount them."
     link: /frameworks/
 ---
 
@@ -41,19 +41,19 @@ The Vue page mounts the same editor the package ships. Drag a chip from the row,
 ::: code-group
 
 ```bash [npm]
-npm i fieldline
+npm i tagging-input
 ```
 
 ```bash [yarn]
-yarn add fieldline
+yarn add tagging-input
 ```
 
 ```bash [pnpm]
-pnpm add fieldline
+pnpm add tagging-input
 ```
 
 ```bash [bun]
-bun add fieldline
+bun add tagging-input
 ```
 
 :::
@@ -61,9 +61,9 @@ bun add fieldline
 `react`, `vue`, and `svelte` are optional peers. The custom elements have none.
 
 ```js
-import { mountFieldline } from 'fieldline'
+import { mountTaggingInput } from 'tagging-input'
 
-const handle = mountFieldline(document.querySelector('#draft'), {
+const handle = mountTaggingInput(document.querySelector('#draft'), {
   mode: 'textarea',
   trigger: '@',
   chips: [
@@ -73,7 +73,7 @@ const handle = mountFieldline(document.querySelector('#draft'), {
   template: 'Send this to {{user}} on {{date}}.',
 })
 
-handle.element.addEventListener('fieldline-input', (event) => {
+handle.element.addEventListener('tagging-input-input', (event) => {
   console.log(event.detail.value.template)
 })
 ```
@@ -92,6 +92,6 @@ The prompt asks for the host and the chip list, then wires one field. The full c
 
 The contenteditable tree is the source of truth while someone is typing. React state is a snapshot of that tree, read back after each edit, so a render cannot put the caret back or duplicate a chip.
 
-Parsing, filtering, and history live in `src/core`. The DOM, the three elements, and `mountFieldline` live in `src/js`. React, Vue, and Svelte call that mount. They do not reimplement the draft.
+Parsing, filtering, and history live in `src/core`. The DOM, the three elements, and `mountTaggingInput` live in `src/js`. React, Vue, and Svelte call that mount. They do not reimplement the draft.
 
 A chip serializes as <code v-pre>{{id}}</code>. Text stays text. Backspace beside a chip removes the chip, not a character of its label.

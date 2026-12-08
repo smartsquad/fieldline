@@ -6,18 +6,18 @@
   --vp-c-brand-3: #1f7a4d;
   --vp-c-brand-soft: rgba(31, 122, 77, 0.14);
   --vp-font-family-base: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
-  --fl-paper: #f3efe6;
-  --fl-ink: #1c1915;
-  --fl-muted: #6d655c;
-  --fl-line: #e3dcd0;
-  --fl-card: #fffcf7;
-  --fl-moss: #1f7a4d;
-  --fl-moss-soft: #e5f3eb;
+  --tagging-paper: #f3efe6;
+  --tagging-ink: #1c1915;
+  --tagging-muted: #6d655c;
+  --tagging-line: #e3dcd0;
+  --tagging-card: #fffcf7;
+  --tagging-moss: #1f7a4d;
+  --tagging-moss-soft: #e5f3eb;
 }
 
 .hero-eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--fl-moss);
+  color: var(--tagging-moss);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -41,7 +41,7 @@
   transform: none;
 }
 
-.VPHomeHero.has-image .fl-live {
+.VPHomeHero.has-image .tagging-live {
   width: 100%;
   max-width: 100%;
 }
@@ -92,84 +92,84 @@
   }
 }
 
-.fl-live {
+.tagging-live {
   box-sizing: border-box;
   padding: 1rem 1rem 1.1rem;
-  border: 1px solid var(--fl-line);
+  border: 1px solid var(--tagging-line);
   border-radius: 16px;
-  background: var(--fl-paper);
-  color: var(--fl-ink);
+  background: var(--tagging-paper);
+  color: var(--tagging-ink);
   text-align: left;
 }
 
-.fl-live-kicker {
+.tagging-live-kicker {
   margin: 0.85rem 0 0.35rem;
-  color: var(--fl-muted);
+  color: var(--tagging-muted);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.fl-live-kicker:first-child {
+.tagging-live-kicker:first-child {
   margin-top: 0;
 }
 
-.fl-live-host field-line {
-  --fl-field-bg: var(--fl-card);
-  --fl-field-border: var(--fl-line);
-  --fl-field-fg: var(--fl-ink);
-  --fl-caret: var(--fl-moss);
-  --fl-chip-bg: var(--fl-moss-soft);
-  --fl-chip-fg: var(--fl-moss);
-  --fl-chip-border: var(--fl-moss);
-  --fl-palette-bg: #e6e0d4;
-  --fl-palette-fg: #3f3a34;
-  --fl-menu-bg: var(--fl-card);
-  --fl-menu-border: var(--fl-line);
-  --fl-menu-active: var(--fl-moss-soft);
-  --fl-placeholder: var(--fl-muted);
+.tagging-live-host tagging-input {
+  --tagging-field-bg: var(--tagging-card);
+  --tagging-field-border: var(--tagging-line);
+  --tagging-field-fg: var(--tagging-ink);
+  --tagging-caret: var(--tagging-moss);
+  --tagging-chip-bg: var(--tagging-moss-soft);
+  --tagging-chip-fg: var(--tagging-moss);
+  --tagging-chip-border: var(--tagging-moss);
+  --tagging-palette-bg: #e6e0d4;
+  --tagging-palette-fg: #3f3a34;
+  --tagging-menu-bg: var(--tagging-card);
+  --tagging-menu-border: var(--tagging-line);
+  --tagging-menu-active: var(--tagging-moss-soft);
+  --tagging-placeholder: var(--tagging-muted);
   font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
 }
 
-.fl-live.is-compact .fl-editor {
+.tagging-live.is-compact .tagging-editor {
   min-height: 7.5rem;
 }
 
-.fl-live-palette {
+.tagging-live-palette {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.75rem;
 }
 
-.fl-live-template {
+.tagging-live-template {
   margin: 0 0 0.4rem;
   padding: 0.7rem 0.8rem;
   overflow-x: auto;
   border-radius: 10px;
-  background: var(--fl-card);
-  color: var(--fl-ink);
+  background: var(--tagging-card);
+  color: var(--tagging-ink);
   font-size: 0.82rem;
   line-height: 1.45;
   white-space: pre-wrap;
 }
 
-.fl-live-event {
+.tagging-live-event {
   margin: 0.2rem 0 0;
-  color: var(--fl-muted);
+  color: var(--tagging-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
 }
 
-.fl-prompt {
+.tagging-prompt {
   margin: 1rem 0 1.5rem;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   overflow: hidden;
 }
 
-.fl-prompt-bar {
+.tagging-prompt-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -178,12 +178,12 @@
   background: var(--vp-c-bg-soft);
 }
 
-.fl-prompt-bar p {
+.tagging-prompt-bar p {
   margin: 0;
   font-weight: 700;
 }
 
-.fl-prompt-bar button {
+.tagging-prompt-bar button {
   border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
   background: var(--vp-c-bg);
@@ -194,7 +194,7 @@
   padding: 0.25rem 0.75rem;
 }
 
-.fl-prompt pre {
+.tagging-prompt pre {
   margin: 0;
   padding: 0.9rem 1rem 1rem;
   overflow: auto;
@@ -203,12 +203,12 @@
   white-space: pre-wrap;
 }
 
-.dark .fl-live {
-  --fl-paper: #211e1a;
-  --fl-ink: #f3efe6;
-  --fl-muted: #b7aea3;
-  --fl-line: #3a342c;
-  --fl-card: #2a261f;
-  --fl-moss: #7dcea5;
-  --fl-moss-soft: #1c3b2c;
+.dark .tagging-live {
+  --tagging-paper: #211e1a;
+  --tagging-ink: #f3efe6;
+  --tagging-muted: #b7aea3;
+  --tagging-line: #3a342c;
+  --tagging-card: #2a261f;
+  --tagging-moss: #7dcea5;
+  --tagging-moss-soft: #1c3b2c;
 }

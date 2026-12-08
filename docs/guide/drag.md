@@ -1,6 +1,6 @@
 # Drag and drop
 
-A pointer drag starts on `field-chip`. Six pixels of travel turns the press into a drag. A shorter press on a palette chip inserts it into the field that last had focus, or the first `field-line` on the page when none has. A short press on a chip already in the draft does nothing.
+A pointer drag starts on `tagging-chip`. Six pixels of travel turns the press into a drag. A shorter press on a palette chip inserts it into the field that last had focus, or the first `tagging-input` on the page when none has. A short press on a chip already in the draft does nothing.
 
 ## Palette
 
@@ -8,18 +8,18 @@ A pointer drag starts on `field-chip`. Six pixels of travel turns the press into
 <div id="palette"></div>
 <div id="draft"></div>
 <script type="module">
-  import { mountFieldline } from 'fieldline'
+  import { mountTaggingInput } from 'tagging-input'
 
   const chips = [
     { id: 'user', label: 'User' },
     { id: 'date', label: 'Date' },
   ]
 
-  mountFieldline(document.querySelector('#draft'), { chips, mode: 'textarea' })
+  mountTaggingInput(document.querySelector('#draft'), { chips, mode: 'textarea' })
 
   const palette = document.querySelector('#palette')
   for (const spec of chips) {
-    const chip = document.createElement('field-chip')
+    const chip = document.createElement('tagging-chip')
     chip.setAttribute('source', '')
     chip.setAttribute('chip-id', spec.id)
     chip.setAttribute('label', spec.label)
@@ -30,17 +30,17 @@ A pointer drag starts on `field-chip`. Six pixels of travel turns the press into
 
 The ghost follows the pointer. It gains `is-armed` when the point maps to a caret inside a field. Dropping there inserts or moves. Dropping outside the field cancels the drag and leaves the draft as it was.
 
-`fieldline-drag-start`, `fieldline-drag-end`, and `fieldline-drag-cancel` bubble from the chip that started the gesture.
+`tagging-input-drag-start`, `tagging-input-drag-end`, and `tagging-input-drag-cancel` bubble from the chip that started the gesture.
 
 ## Move inside the draft
 
-Dragging a placed chip removes it from the old point and inserts the same node at the drop, so `instanceId` does not change. The field dispatches `fieldline-before-chip-move`, which you can cancel, then `fieldline-chip-move`.
+Dragging a placed chip removes it from the old point and inserts the same node at the drop, so `instanceId` does not change. The field dispatches `tagging-input-before-chip-move`, which you can cancel, then `tagging-input-chip-move`.
 
 `draggable: false` on the spec ignores the gesture. The remove button does not start a drag.
 
 ## Native drag
 
-`field-chip` is also `draggable`. The payload mime type is `application/x-fieldline+json`:
+`tagging-chip` is also `draggable`. The payload mime type is `application/x-tagging-input+json`:
 
 ```ts
 interface IDragPayload {
@@ -57,7 +57,7 @@ interface IDragPayload {
 Any element can start a drag with that mime. The field accepts it on drop. When `instanceId` belongs to a chip already in that field, the drop is a move. Otherwise it inserts a new chip.
 
 ```ts
-import { EDragMime } from 'fieldline'
+import { EDragMime } from 'tagging-input'
 
 source.addEventListener('dragstart', (event) => {
   const payload = { id: 'user', label: 'User', source: 'palette' }
@@ -78,6 +78,6 @@ field.command('moveChip', {
 
 The caret is the point while the chip is still in the draft. A private marker holds that point so removing the chip cannot lose it.
 
-`renderGhost` replaces the floating node. It receives the chip spec and should return one element. The field adds the `fl-ghost` class.
+`renderGhost` replaces the floating node. It receives the chip spec and should return one element. The field adds the `tagging-ghost` class.
 
 Back to [chips](/guide/chips), or on to the [menu](/guide/menu).

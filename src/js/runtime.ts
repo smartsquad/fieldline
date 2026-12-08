@@ -1,0 +1,80 @@
+export {
+  ECaretProbe,
+  EChipElementName,
+  EDefaultTrigger,
+  EDragMime,
+  EDragThresholdPx,
+  EFieldElementName,
+  ETaggingInputCommand,
+  ETaggingInputEvent,
+  EHistoryLimit,
+  EMenuElementName,
+  EMoveMarker,
+  ERejectReason,
+  EZeroWidthSpace,
+  TaggingInputHistory,
+  caretEnd,
+  chipHaystack,
+  chipMatches,
+  chipSegment,
+  cloneSegments,
+  countChips,
+  createInstanceId,
+  defaultSerializeChip,
+  filterChips,
+  groupChips,
+  hasChipId,
+  insertSegment,
+  insertText,
+  matchTrigger,
+  mergeText,
+  moveChip,
+  parseTemplate,
+  passedDragThreshold,
+  rawIndexForStripped,
+  removeChip,
+  segmentsToTemplate,
+  segmentsToText,
+  valueKey,
+  type ICaret,
+  type IChipGroup,
+  type IChipSegment,
+  type IChipSpec,
+  type IDragPayload,
+  type IFieldValue,
+  type ISerializeChip,
+  type ITextSegment,
+  type ITriggerMatch,
+  type TFieldMode,
+  type TTaggingInputCommandName,
+  type TTaggingInputEventName,
+  type TRejectReason,
+  type TSegment,
+} from '../core'
+export { defineTaggingInputElements } from './elements'
+export { TaggingChipElement } from './tagging-chip'
+export { TaggingInputElement, type ITaggingInputOptions } from './tagging-input'
+export { TaggingMenuElement } from './tagging-menu'
+export { mountTaggingInput, type ITaggingInputHandle } from './mount'
+export {
+  createDefaultChipView,
+  createDefaultGhost,
+  createDefaultMenuEmpty,
+  createDefaultMenuItem,
+  defineChipRenderer,
+  defineMenuItemRenderer,
+  taggingInputClass,
+  writeChipDataset,
+  type IChipViewApi,
+  type IMenuItemApi,
+  type TChipRenderer,
+  type TGhostRenderer,
+  type TMenuEmptyRenderer,
+  type TMenuItemRenderer,
+} from './view'
+
+import { defineTaggingInputElements } from './elements'
+
+if (typeof document !== 'undefined') {
+  defineTaggingInputElements()
+}

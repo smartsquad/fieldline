@@ -2,7 +2,7 @@ import { groupChips } from '../core/filter'
 import type { IChipSpec } from '../core/types'
 import { createDefaultMenuEmpty, createDefaultMenuItem, type TMenuEmptyRenderer, type TMenuItemRenderer } from './view'
 
-export class FieldMenuElement extends HTMLElement {
+export class TaggingMenuElement extends HTMLElement {
   private items: IChipSpec[] = []
 
   private queryValue = ''
@@ -16,8 +16,8 @@ export class FieldMenuElement extends HTMLElement {
   private onPick: ((spec: IChipSpec) => void) | null = null
 
   connectedCallback(): void {
-    this.classList.add('fl-menu')
-    this.dataset.flChrome = 'true'
+    this.classList.add('tagging-menu')
+    this.dataset.taggingChrome = 'true'
     this.setAttribute('role', 'listbox')
     this.tabIndex = -1
     this.addEventListener('pointerdown', (event) => {
@@ -87,7 +87,7 @@ export class FieldMenuElement extends HTMLElement {
     for (const group of groupChips(this.items)) {
       if (group.group) {
         const heading = document.createElement('div')
-        heading.className = 'fl-menu-group'
+        heading.className = 'tagging-menu-group'
         heading.textContent = group.group
         this.append(heading)
       }
@@ -98,7 +98,7 @@ export class FieldMenuElement extends HTMLElement {
           active: option === this.activeIndex,
         })
         element.dataset.chipId = spec.id
-        element.id = `${this.id || 'fl-menu'}-opt-${option}`
+        element.id = `${this.id || 'tagging-menu'}-opt-${option}`
         if (option === this.activeIndex) {
           element.classList.add('is-active')
           element.setAttribute('aria-selected', 'true')

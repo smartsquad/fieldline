@@ -1,20 +1,20 @@
 import type { IFieldValue, TSegment } from '../core/types'
-import { defineFieldlineElements } from './elements'
-import type { FieldLineElement, IFieldlineOptions } from './field-line'
+import { defineTaggingInputElements } from './elements'
+import type { TaggingInputElement, ITaggingInputOptions } from './tagging-input'
 
-export interface IFieldlineHandle {
-  element: FieldLineElement
+export interface ITaggingInputHandle {
+  element: TaggingInputElement
   destroy: () => void
   getValue: () => IFieldValue
   setValue: (segments: readonly TSegment[]) => void
-  update: (options: IFieldlineOptions) => void
+  update: (options: ITaggingInputOptions) => void
   command: (name: string, ...args: unknown[]) => unknown
 }
 
-export function mountFieldline(target: HTMLElement, options: IFieldlineOptions = {}): IFieldlineHandle {
-  defineFieldlineElements()
-  const existing = target.localName === 'field-line' ? (target as FieldLineElement) : null
-  const element = existing ?? (document.createElement('field-line') as FieldLineElement)
+export function mountTaggingInput(target: HTMLElement, options: ITaggingInputOptions = {}): ITaggingInputHandle {
+  defineTaggingInputElements()
+  const existing = target.localName === 'tagging-input' ? (target as TaggingInputElement) : null
+  const element = existing ?? (document.createElement('tagging-input') as TaggingInputElement)
   if (!existing) {
     target.replaceChildren(element)
   }

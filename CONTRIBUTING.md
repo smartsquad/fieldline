@@ -14,7 +14,7 @@ Rules live in [CONVENTIONS.md](./CONVENTIONS.md). Agent entrypoint: [AGENTS.md](
 | --- | --- |
 | A bug in the draft, the drag, or the menu, with a test | Renaming a command, an event, or a public prop |
 | Docs and examples | A second editor implementation in a framework binding |
-| Binding fixes that keep React, Vue, and Svelte on `mountFieldline` | Dropping `field-line` as the source of truth |
+| Binding fixes that keep React, Vue, and Svelte on `mountTaggingInput` | Dropping `tagging-input` as the source of truth |
 
 ## Verify
 
@@ -29,7 +29,7 @@ bun run docs:build
 
 `bun run lint` is a check (`eslint .`, no `--fix`). `bun run lint:fix` is opt-in only.
 
-Local docs (`bun dev` or `bun run docs:dev`) are served at `http://127.0.0.1:5173/fieldline/`.
+Local docs (`bun dev` or `bun run docs:dev`) are served at `http://127.0.0.1:5173/tagging-input/`.
 
 ## Pull request
 
@@ -42,9 +42,9 @@ Local docs (`bun dev` or `bun run docs:dev`) are served at `http://127.0.0.1:517
 
 The documentation site deploys from `main` via `.github/workflows/pages.yml`. Enable Pages on the repository: **Settings → Pages → Source → GitHub Actions**.
 
-- Site: `https://smartsquad.github.io/fieldline/`
+- Site: `https://smartsquad.github.io/tagging-input/`
 
-VitePress `base` is `/fieldline/`.
+VitePress `base` is `/tagging-input/`.
 
 ## GitHub Release
 
@@ -55,7 +55,7 @@ VitePress `base` is `/fieldline/`.
 
 ## npm publish
 
-Preferred: [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). No token in the repository. On npmjs.com, add a trusted publisher for package `fieldline`: GitHub organization `smartsquad`, repository `fieldline`, workflow filename `npm-publish.yml`.
+Preferred: [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). No token in the repository. On npmjs.com, add a trusted publisher for package `tagging-input`: GitHub organization `smartsquad`, repository `tagging-input`, workflow filename `npm-publish.yml`.
 
 `prepublishOnly` runs test, typecheck, lint, build, and `test:dist`.
 

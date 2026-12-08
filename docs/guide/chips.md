@@ -32,12 +32,12 @@ const chips = [
 
 `data` values are strings. Keep richer records in your own map, keyed by `id` or `instanceId`.
 
-Pass the list to `mountFieldline`, or assign `field.chips`, or call `command('setChips', chips)`.
+Pass the list to `mountTaggingInput`, or assign `field.chips`, or call `command('setChips', chips)`.
 
 A JSON `chips` attribute works without a build step:
 
 ```html
-<field-line chips='[{"id":"user","label":"User"}]'></field-line>
+<tagging-input chips='[{"id":"user","label":"User"}]'></tagging-input>
 ```
 
 Invalid JSON leaves the catalog empty.
@@ -49,19 +49,19 @@ The default chip is a label and, when `removable` is not `false`, a remove butto
 Palette chips are the same element with the `source` attribute. They do not show a remove button unless you set `removable`.
 
 ```html
-<field-chip source chip-id="user" label="User"></field-chip>
+<tagging-chip source chip-id="user" label="User"></tagging-chip>
 ```
 
-`FieldChipElement.fromSpec(spec, true)` builds that node. `toSpec()` reads it back. `requestRemove()` asks the enclosing `field-line` to drop a placed chip. On a palette chip it dispatches `fieldline-chip-remove` and leaves the node in place.
+`TaggingChipElement.fromSpec(spec, true)` builds that node. `toSpec()` reads it back. `requestRemove()` asks the enclosing `tagging-input` to drop a placed chip. On a palette chip it dispatches `tagging-input-chip-remove` and leaves the node in place.
 
 ## Custom view
 
-`renderChip` replaces the inner view. The outer `field-chip` still owns dragging and the instance id. Append `createDefaultChipView(api)` when you only need to wrap the default, or build your own node and call `api.requestRemove` from your control.
+`renderChip` replaces the inner view. The outer `tagging-chip` still owns dragging and the instance id. Append `createDefaultChipView(api)` when you only need to wrap the default, or build your own node and call `api.requestRemove` from your control.
 
 ```ts
-import { createDefaultChipView, mountFieldline } from 'fieldline'
+import { createDefaultChipView, mountTaggingInput } from 'tagging-input'
 
-mountFieldline(host, {
+mountTaggingInput(host, {
   chips,
   renderChip(api) {
     const view = createDefaultChipView(api)
@@ -73,14 +73,14 @@ mountFieldline(host, {
 
 `defineChipRenderer` returns the function you pass it. Use it when you want a named export for the same hook.
 
-Utilities that do not mount an editor live at `fieldline/utilities`: `createDefaultChipView`, `filterChips`, `parseTemplate`, `segmentsToTemplate`, `writeChipDataset`.
+Utilities that do not mount an editor live at `tagging-input/utilities`: `createDefaultChipView`, `filterChips`, `parseTemplate`, `segmentsToTemplate`, `writeChipDataset`.
 
 ## Limits
 
-`maxChips` rejects another insert once the draft holds that many chips. The field dispatches `fieldline-reject` with `reason: 'max-chips'`.
+`maxChips` rejects another insert once the draft holds that many chips. The field dispatches `tagging-input-reject` with `reason: 'max-chips'`.
 
 `allowDuplicates: false` rejects a second chip with the same `id`. The reason is `duplicate`. A duplicate is reported before the max, when both would apply.
 
-Listen for `fieldline-before-chip-insert` and call `preventDefault()` to block one insert. The reason is then `cancelled`.
+Listen for `tagging-input-before-chip-insert` and call `preventDefault()` to block one insert. The reason is then `cancelled`.
 
 Next: [drag a chip in](/guide/drag), or open the [menu](/guide/menu).

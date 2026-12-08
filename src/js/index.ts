@@ -1,23 +1,3 @@
-import { defineFieldlineElements } from './elements'
-
-export { defineFieldlineElements } from './elements'
-export { FieldChipElement } from './field-chip'
-export { FieldLineElement } from './field-line'
-export type { IFieldlineOptions } from './field-line'
-export { FieldMenuElement } from './field-menu'
-export { mountFieldline } from './mount'
-export type { IFieldlineHandle } from './mount'
-export {
-  createDefaultChipView,
-  createDefaultGhost,
-  createDefaultMenuEmpty,
-  createDefaultMenuItem,
-  defineChipRenderer,
-  defineMenuItemRenderer,
-  fieldlineClass,
-  writeChipDataset,
-} from './view'
-export type { IChipViewApi, IMenuItemApi, TChipRenderer, TGhostRenderer, TMenuEmptyRenderer, TMenuItemRenderer } from './view'
 export {
   ECaretProbe,
   EChipElementName,
@@ -25,22 +5,33 @@ export {
   EDragMime,
   EDragThresholdPx,
   EFieldElementName,
-  EFieldlineCommand,
-  EFieldlineEvent,
+  ETaggingInputCommand,
+  ETaggingInputEvent,
   EHistoryLimit,
   EMenuElementName,
   EMoveMarker,
   ERejectReason,
   EZeroWidthSpace,
-  FieldlineHistory,
+  TaggingChipElement,
+  TaggingInputElement,
+  TaggingMenuElement,
+  TaggingInputHistory,
   caretEnd,
   chipHaystack,
   chipMatches,
   chipSegment,
   cloneSegments,
   countChips,
+  createDefaultChipView,
+  createDefaultGhost,
+  createDefaultMenuEmpty,
+  createDefaultMenuItem,
   createInstanceId,
   defaultSerializeChip,
+  defineChipRenderer,
+  defineTaggingInputElements,
+  defineMenuItemRenderer,
+  taggingInputClass,
   filterChips,
   groupChips,
   hasChipId,
@@ -48,6 +39,7 @@ export {
   insertText,
   matchTrigger,
   mergeText,
+  mountTaggingInput,
   moveChip,
   parseTemplate,
   passedDragThreshold,
@@ -56,24 +48,27 @@ export {
   segmentsToTemplate,
   segmentsToText,
   valueKey,
-} from '../core'
-export type {
-  ICaret,
-  IChipGroup,
-  IChipSegment,
-  IChipSpec,
-  IDragPayload,
-  IFieldValue,
-  ISerializeChip,
-  ITextSegment,
-  ITriggerMatch,
-  TFieldMode,
-  TFieldlineCommandName,
-  TFieldlineEventName,
-  TRejectReason,
-  TSegment,
-} from '../core'
-
-if (typeof document !== 'undefined') {
-  defineFieldlineElements()
-}
+  writeChipDataset,
+  type ICaret,
+  type IChipGroup,
+  type IChipSegment,
+  type IChipSpec,
+  type IChipViewApi,
+  type IDragPayload,
+  type IFieldValue,
+  type ITaggingInputHandle,
+  type ITaggingInputOptions,
+  type IMenuItemApi,
+  type ISerializeChip,
+  type ITextSegment,
+  type ITriggerMatch,
+  type TChipRenderer,
+  type TFieldMode,
+  type TTaggingInputCommandName,
+  type TTaggingInputEventName,
+  type TGhostRenderer,
+  type TMenuEmptyRenderer,
+  type TMenuItemRenderer,
+  type TRejectReason,
+  type TSegment,
+} from './runtime'
