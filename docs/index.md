@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: tagging input
+  name: Tagging Input
   text: Chips in the sentence.
   tagline: Drag one in, or type @ and pick.
   actions:

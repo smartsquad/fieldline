@@ -1,4 +1,4 @@
-# Agents: tagging input
+# Agents: Tagging Input
 
 Entrypoint for agentic tooling working on this repository.
 

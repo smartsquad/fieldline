@@ -1,4 +1,4 @@
-# tagging input
+# Tagging Input
 
 Chips in the sentence. Drag one in, or type `@` and pick.
 

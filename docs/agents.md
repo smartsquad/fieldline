@@ -1,6 +1,6 @@
 # Agents
 
-Use this page when you are adding tagging input to an app. The same text is the skill at `skills/fieldline/SKILL.md`. Machine-readable copies of the whole site are [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt).
+Use this page when you are adding Tagging Input to an app. The same text is the skill at `skills/fieldline/SKILL.md`. Machine-readable copies of the whole site are [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt).
 
 ## Rules
 

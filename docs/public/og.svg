@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#f3efe6"/>
-  <text x="88" y="250" font-family="Georgia, serif" font-size="84" fill="#1c1915">tagging input</text>
+  <text x="88" y="250" font-family="Georgia, serif" font-size="84" fill="#1c1915">Tagging Input</text>
   <text x="92" y="318" font-family="Georgia, serif" font-size="36" fill="#6d655c">Chips in the sentence.</text>
   <rect x="88" y="390" width="640" height="96" rx="18" fill="#fffcf7" stroke="#e3dcd0" stroke-width="3"/>
   <text x="118" y="448" font-family="Georgia, serif" font-size="32" fill="#1c1915">Send this to</text>
