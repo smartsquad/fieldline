@@ -1,0 +1,29 @@
+name: Bug report
+description: A chip, a drag, a menu, or a binding did the wrong thing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, and what the field did instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: fieldline version
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - JavaScript
+        - Custom element
+        - React
+        - Vue
+        - Svelte
+    validations:
+      required: true
