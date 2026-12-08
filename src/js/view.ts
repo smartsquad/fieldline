@@ -34,8 +34,8 @@ export function fieldlineClass(...parts: Array<string | false | null | undefined
 
 function removeIcon(): SVGSVGElement {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  svg.setAttribute('width', '12')
-  svg.setAttribute('height', '12')
+  svg.setAttribute('width', '10')
+  svg.setAttribute('height', '10')
   svg.setAttribute('viewBox', '0 0 24 24')
   svg.setAttribute('fill', 'none')
   svg.setAttribute('stroke', 'currentColor')

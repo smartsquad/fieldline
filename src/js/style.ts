@@ -17,6 +17,7 @@ field-line .fl-editor {
   background: var(--fl-field-bg, #fffcf7);
   color: inherit;
   caret-color: var(--fl-caret, #1f7a4d);
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   outline: none;
@@ -39,7 +40,7 @@ field-line .fl-editor.is-empty::before {
 field-chip {
   display: inline-flex;
   align-items: center;
-  vertical-align: baseline;
+  vertical-align: middle;
   margin: 0 0.12rem;
   max-width: 100%;
   user-select: none;
@@ -54,7 +55,7 @@ field-chip[source] {
   align-items: center;
   gap: 0.15rem;
   max-width: 100%;
-  padding: 0.08rem 0.18rem 0.08rem 0.55rem;
+  padding: 0 0.04rem 0 0.38rem;
   border: 1.5px solid var(--fl-chip-border, #1f7a4d);
   border-radius: var(--fl-chip-radius, 999px);
   background: var(--fl-chip-bg, #e5f3eb);
@@ -79,8 +80,8 @@ field-chip[source] .fl-chip-view {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1.05rem;
+  height: 1.05rem;
   margin: 0;
   padding: 0;
   border: 0;
