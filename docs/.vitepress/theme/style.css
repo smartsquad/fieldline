@@ -24,8 +24,72 @@
   text-transform: uppercase;
 }
 
-.VPHero .image-container {
+/* Home hero uses HomeLive in the image slot, not a square asset. */
+.VPHomeHero.has-image .image-bg {
+  display: none;
+}
+
+.VPHomeHero.has-image .image {
+  margin: 0;
+}
+
+.VPHomeHero.has-image .image-container {
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  min-height: 0;
   transform: none;
+}
+
+.VPHomeHero.has-image .fl-live {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 959px) {
+  .VPHomeHero.has-image .container {
+    gap: 1.75rem;
+  }
+
+  .VPHomeHero.has-image .main {
+    order: 1;
+  }
+
+  .VPHomeHero.has-image .image {
+    order: 2;
+    width: 100%;
+  }
+
+  .VPHomeHero.has-image .image-container {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHomeHero.has-image .image-container {
+    max-width: 26rem;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .VPHomeHero.has-image .actions {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 1.25rem;
+  }
+
+  .VPHomeHero.has-image .action {
+    padding: 0.3rem 0;
+  }
+
+  .VPHomeHero.has-image .action .VPButton {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
 }
 
 .fl-live {
