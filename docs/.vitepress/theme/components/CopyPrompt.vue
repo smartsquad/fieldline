@@ -3,9 +3,9 @@ import { ref } from 'vue'
 
 const copied = ref(false)
 
-const EPrompt = `Add Fieldline to this project.
+const EPrompt = `Add tagging input to this project.
 
-Fieldline is an open-source editor for an input or a textarea that holds chips. The editor is the custom element field-line. React, Vue, and Svelte bindings only mount it. Chips are field-chip. The suggestion menu is field-menu.
+tagging input is an open-source editor for an input or a textarea that holds chips. The package name is fieldline. The editor is the custom element field-line. React, Vue, and Svelte bindings only mount it. Chips are field-chip. The suggestion menu is field-menu.
 
 Ask once, in one message, before you edit:
 - Host: vanilla JS, the custom element, React, Vue, or Svelte

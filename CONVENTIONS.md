@@ -7,7 +7,7 @@ Related: [AGENTS.md](./AGENTS.md), [CONTRIBUTING.md](./CONTRIBUTING.md), [CHANGE
 ## 1. Language
 
 - Everything in this repository is English: Markdown, comments, commit messages, PR titles.
-- Product name: **Fieldline**. Package name: `fieldline`. Component name: `Fieldline`. Elements: `field-line`, `field-chip`, `field-menu`.
+- Site title: **tagging input**. Package name: `fieldline`. Component name: `Fieldline`. Elements: `field-line`, `field-chip`, `field-menu`.
 - Copyright holder: Smart Squad S.r.l. MIT.
 - Site description, Open Graph, Twitter, and image alt text use one sentence: "Open-source editor for inputs and textareas that hold chips: drag one in, or type @ and pick from the menu."
 

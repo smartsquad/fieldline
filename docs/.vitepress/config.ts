@@ -18,7 +18,7 @@ function pageCanonicalUrl(relativePath: string): string {
 
 export default defineConfig({
   lang: 'en-US',
-  title: 'Fieldline',
+  title: 'tagging input',
   description: ESiteDescription,
   base: EBase,
   outDir: '.vitepress/dist',
@@ -45,15 +45,15 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#f3efe6', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#211e1a', media: '(prefers-color-scheme: dark)' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'Fieldline' }],
+    ['meta', { property: 'og:site_name', content: 'tagging input' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
-    ['meta', { property: 'og:title', content: 'Fieldline' }],
+    ['meta', { property: 'og:title', content: 'tagging input' }],
     ['meta', { property: 'og:description', content: ESiteDescription }],
     ['meta', { property: 'og:image', content: EOgImage }],
     ['meta', { property: 'og:image:alt', content: ESiteDescription }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:site', content: '@massimodeluisa' }],
-    ['meta', { name: 'twitter:title', content: 'Fieldline' }],
+    ['meta', { name: 'twitter:title', content: 'tagging input' }],
     ['meta', { name: 'twitter:description', content: ESiteDescription }],
     ['meta', { name: 'twitter:image', content: EOgImage }],
     ['meta', { name: 'twitter:image:alt', content: ESiteDescription }],
@@ -66,7 +66,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/favicon.svg',
-    siteTitle: 'Fieldline',
+    siteTitle: 'tagging input',
     nav: [
       { text: 'Guide', link: '/guide/' },
       {
@@ -151,7 +151,7 @@ export default defineConfig({
         },
       }),
       llmstxt({
-        title: 'Fieldline',
+        title: 'tagging input',
         description: ESiteDescription,
         domain: 'https://smartsquad.github.io',
       }),

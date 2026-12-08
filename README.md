@@ -1,4 +1,4 @@
-# Fieldline
+# tagging input
 
 Chips in the sentence. Drag one in, or type `@` and pick.
 

@@ -1,6 +1,6 @@
 # Install
 
-Fieldline is an input or a textarea that holds chips. A chip is one token: the caret does not enter it, and a drag moves the whole chip.
+tagging input is an input or a textarea that holds chips. A chip is one token: the caret does not enter it, and a drag moves the whole chip.
 
 ## Install the package
 
