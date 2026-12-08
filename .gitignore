@@ -8,6 +8,7 @@ node_modules/
 
 dist/
 
+# LLMs related
 .anthropic/
 .claude/
 .cursor/
@@ -22,6 +23,7 @@ dist/
 .perplexity/
 .qwen/
 
+# VitePress (docs plus leftover root cache)
 **/.vitepress/cache
 **/.vitepress/dist
 docs/public/tagging-input.global.js
